@@ -23,35 +23,11 @@ English.
 
 ## Install it
 
-| Way | How |
-| --- | --- |
-| From the project folder | `make` and then `sudo make install`, which puts it in `/usr/local`. `make uninstall` removes it |
-| Arch (AUR) | `build-aux/arch/PKGBUILD`, once a `v0.1.0` tag is on GitHub |
-| Flatpak | `flatpak-builder --user --install build-dir build-aux/flatpak/io.github.nykouu.Blendhub.json` |
-| Without installing | `make tarball` makes `target/blendhub-VERSION-linux-ARCH.tar.xz`. Unpack it anywhere and run `bin/blendhub`. It needs GTK and libadwaita from the system |
-
-In the Flatpak, Blender runs on the computer itself, outside the sandbox, through `flatpak-spawn --host`.
-That needs the `org.freedesktop.Flatpak` permission, which Flathub reviewers may question. The Flatpak can
-also only tell that a Blender is open when it started that Blender itself, in its current run: after
-Blendhub is closed and opened again, close any Blender it started before changing add-ons.
-
-After `Cargo.lock` changes, run `python3 build-aux/flatpak/cargo-sources.py` so that the Flatpak can build
-without the internet.
-
-`blendhub FILE.blend` opens a file, and `blendhub --launch ID` opens an instance directly. The ID is
-the name of its folder.
-
-Tests need no internet connection:
-
-    cargo test
-
-The test that installs, updates and removes add-ons with a real Blender is skipped unless you name one:
-
-    TEST_BLENDER=~/Blender/Builds/5.3.1 cargo test -p blendhub-core --test resources
-
-Saved answers from GitHub can be checked the same way: put `magic.json`, `magic_uv.zip`, `photo.json` and
-`photo.zip` (nutti/Magic-UV and SBCV/Blender-Addon-Photogrammetry-Importer) in a folder and set
-`GITHUB_SAMPLES` to it.
+Each release on https://github.com/nykouu/blendhub/releases has packages for Arch, Debian and Ubuntu,
+Fedora, openSUSE, a Flatpak and an AppImage. To install from the project folder instead: `make`, then
+`sudo make install`, which puts it in `/usr/local`; `make uninstall` removes it.
+[`packaging/README.md`](packaging/README.md) says how the packages are made and released, and what the
+Flatpak and the AppImage can and cannot do.
 
 ## Translations
 
@@ -101,7 +77,8 @@ When a change to an instance fails, `last-change.log` in its folder holds what B
 | `spikes/m1` | Tests of the Blender behavior the app relies on |
 | `data` | Desktop entry, AppStream file, symbolic icon and store screenshots |
 | `po` | Translations |
-| `build-aux` | Flatpak manifest and Arch PKGBUILD |
+| `packaging` | Packages for each system, and the release scripts |
+| `.github/workflows` | Tests on each push; packages on each change to them and for each release |
 
 ## License
 

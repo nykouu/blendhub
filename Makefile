@@ -5,6 +5,8 @@
 #   make uninstall
 #   make tarball               a folder that runs without installing, packed as .tar.xz
 #   make pot                   update po/blendhub.pot from the sources (needs python3)
+#
+# Packages for each system are made by the scripts in packaging/ (see its README).
 
 PREFIX ?= /usr/local
 DESTDIR ?=
@@ -14,6 +16,7 @@ APP_ID := io.github.nykouu.Blendhub
 VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 ARCH := $(shell uname -m)
 LANGUAGES := $(shell cat po/LINGUAS)
+ICON_SIZES := 64 128 256 512
 
 BIN := target/release/blendhub
 MO := $(foreach l,$(LANGUAGES),target/locale/$(l)/LC_MESSAGES/blendhub.mo)
@@ -36,6 +39,9 @@ install: all
 	install -Dm644 data/$(APP_ID).metainfo.xml $(DESTDIR)$(PREFIX)/share/metainfo/$(APP_ID).metainfo.xml
 	install -Dm644 crates/blendhub/data/icon.svg $(DESTDIR)$(PREFIX)/share/icons/hicolor/scalable/apps/$(APP_ID).svg
 	install -Dm644 data/$(APP_ID)-symbolic.svg $(DESTDIR)$(PREFIX)/share/icons/hicolor/symbolic/apps/$(APP_ID)-symbolic.svg
+	for s in $(ICON_SIZES); do \
+		install -Dm644 data/icons/hicolor/$${s}x$${s}/apps/$(APP_ID).png $(DESTDIR)$(PREFIX)/share/icons/hicolor/$${s}x$${s}/apps/$(APP_ID).png; \
+	done
 	for l in $(LANGUAGES); do \
 		install -Dm644 target/locale/$$l/LC_MESSAGES/blendhub.mo $(DESTDIR)$(PREFIX)/share/locale/$$l/LC_MESSAGES/blendhub.mo; \
 	done
@@ -46,6 +52,7 @@ uninstall:
 	rm -f $(DESTDIR)$(PREFIX)/share/metainfo/$(APP_ID).metainfo.xml
 	rm -f $(DESTDIR)$(PREFIX)/share/icons/hicolor/scalable/apps/$(APP_ID).svg
 	rm -f $(DESTDIR)$(PREFIX)/share/icons/hicolor/symbolic/apps/$(APP_ID)-symbolic.svg
+	for s in $(ICON_SIZES); do rm -f $(DESTDIR)$(PREFIX)/share/icons/hicolor/$${s}x$${s}/apps/$(APP_ID).png; done
 	for l in $(LANGUAGES); do rm -f $(DESTDIR)$(PREFIX)/share/locale/$$l/LC_MESSAGES/blendhub.mo; done
 
 TARBALL := blendhub-$(VERSION)-linux-$(ARCH)

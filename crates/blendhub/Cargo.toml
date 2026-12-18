@@ -15,3 +15,36 @@ tokio = { version = "1", default-features = false, features = ["rt", "time"] }
 serde_json = "1"
 gtk = { package = "gtk4", version = "0.11", features = ["v4_12"] }
 gettext-rs = { version = "0.9.0", default-features = false, features = ["gettext-system"] }
+
+# Debian and Ubuntu (packaging/deb/build.sh). `make` builds what this lists first.
+[package.metadata.deb]
+name = "blendhub"
+maintainer = "nykouu <nykouu@users.noreply.github.com>"
+copyright = "2026 nykouu"
+license-file = ["../../COPYING", "0"]
+extended-description = """\
+Blendhub keeps several versions of Blender side by side. Each instance has its \
+own settings and add-ons, so a change in one never breaks another. It downloads \
+builds from blender.org, Bforartists and UPBGE, and keeps add-ons, themes and \
+asset libraries from Blender Extensions, Superhive, other repositories, GitHub, \
+shops such as Gumroad, and local files in one library."""
+section = "graphics"
+priority = "optional"
+depends = "$auto, hicolor-icon-theme"
+recommends = "gnome-keyring"
+assets = [
+    ["target/release/blendhub", "usr/bin/", "755"],
+    ["../../data/io.github.nykouu.Blendhub.desktop", "usr/share/applications/", "644"],
+    ["../../data/io.github.nykouu.Blendhub.metainfo.xml", "usr/share/metainfo/", "644"],
+    ["data/icon.svg", "usr/share/icons/hicolor/scalable/apps/io.github.nykouu.Blendhub.svg", "644"],
+    ["../../data/io.github.nykouu.Blendhub-symbolic.svg", "usr/share/icons/hicolor/symbolic/apps/", "644"],
+    ["../../data/icons/hicolor/64x64/apps/io.github.nykouu.Blendhub.png", "usr/share/icons/hicolor/64x64/apps/", "644"],
+    ["../../data/icons/hicolor/128x128/apps/io.github.nykouu.Blendhub.png", "usr/share/icons/hicolor/128x128/apps/", "644"],
+    ["../../data/icons/hicolor/256x256/apps/io.github.nykouu.Blendhub.png", "usr/share/icons/hicolor/256x256/apps/", "644"],
+    ["../../data/icons/hicolor/512x512/apps/io.github.nykouu.Blendhub.png", "usr/share/icons/hicolor/512x512/apps/", "644"],
+    ["../../target/locale/de/LC_MESSAGES/blendhub.mo", "usr/share/locale/de/LC_MESSAGES/", "644"],
+    ["../../target/locale/es/LC_MESSAGES/blendhub.mo", "usr/share/locale/es/LC_MESSAGES/", "644"],
+    ["../../target/locale/fr/LC_MESSAGES/blendhub.mo", "usr/share/locale/fr/LC_MESSAGES/", "644"],
+    ["../../target/locale/pt_BR/LC_MESSAGES/blendhub.mo", "usr/share/locale/pt_BR/LC_MESSAGES/", "644"],
+    ["../../README.md", "usr/share/doc/blendhub/", "644"],
+]

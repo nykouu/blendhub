@@ -1,9 +1,11 @@
 {
   "id": "io.github.nykouu.Blendhub",
   "runtime": "org.gnome.Platform",
-  "runtime-version": "51",
+  "runtime-version": "50",
   "sdk": "org.gnome.Sdk",
-  "sdk-extensions": ["org.freedesktop.Sdk.Extension.rust-stable"],
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.rust-stable"
+  ],
   "command": "blendhub",
   "finish-args": [
     "--share=network",
@@ -21,7 +23,9 @@
       "CARGO_NET_OFFLINE": "true"
     }
   },
-  "cleanup": ["/share/metainfo/*.xml.gz"],
+  "cleanup": [
+    "/share/metainfo/*.xml.gz"
+  ],
   "modules": [
     {
       "name": "blendhub",
@@ -33,7 +37,16 @@
         {
           "type": "dir",
           "path": "../..",
-          "skip": ["target", "_to_delete", "spikes", ".flatpak-builder", "build-dir"]
+          "skip": [
+            "target",
+            "_to_delete",
+            "spikes",
+            ".flatpak-builder",
+            "build-dir",
+            "build-flatpak",
+            "out",
+            "dist"
+          ]
         },
         "cargo-sources.json"
       ]

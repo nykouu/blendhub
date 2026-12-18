@@ -52,6 +52,22 @@ fn main() -> glib::ExitCode {
         tr("Open an instance without showing Blendhub"),
         Some("ID"),
     );
+    app.add_main_option(
+        "version",
+        glib::Char::from(0),
+        glib::OptionFlags::NONE,
+        glib::OptionArg::None,
+        tr("Show the version and quit"),
+        None,
+    );
+    // Answered before anything else starts, so it works without a display.
+    app.connect_handle_local_options(|_, options| {
+        if options.contains("version") {
+            println!("Blendhub {}", env!("CARGO_PKG_VERSION"));
+            return std::ops::ControlFlow::Break(glib::ExitCode::SUCCESS);
+        }
+        std::ops::ControlFlow::Continue(())
+    });
     let state: Rc<OnceCell<Rc<State>>> = Rc::default();
     let cell = state.clone();
     app.connect_startup(move |app| {

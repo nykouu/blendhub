@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Maintainer: nykouu <nykouu@users.noreply.github.com>
+pkgname=blendhub
+pkgver=0.1.1
+pkgrel=1
+pkgdesc="Download, launch and manage Blender, Bforartists and UPBGE, with add-ons for each instance"
+arch=('x86_64' 'aarch64')
+url="https://github.com/nykouu/blendhub"
+license=('GPL-3.0-or-later')
+depends=('gtk4>=4.12' 'libadwaita>=1.5' 'hicolor-icon-theme')
+makedepends=('cargo' 'git' 'gettext' 'pkgconf')
+optdepends=('gnome-keyring: keeps repository tokens in the system keyring'
+            'xdg-utils: opening folders and pages')
+options=('!lto' '!debug')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+prepare() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    make CARGOFLAGS='--frozen'
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo test --frozen --workspace
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    make install DESTDIR="$pkgdir" PREFIX=/usr CARGOFLAGS='--frozen'
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

@@ -3,7 +3,11 @@
 use crate::APP_ID;
 use blendhub_core::Instance;
 use gtk::glib;
-use std::{env, fs, io, path::PathBuf, process::Command};
+use std::{
+    env, fs, io,
+    path::{Path, PathBuf},
+    process::Command,
+};
 
 const TYPE: &str = "application/x-blender";
 const DEFAULTS: &str = "Default Applications";
@@ -70,6 +74,10 @@ fn quoted(s: &str) -> String {
 fn program() -> io::Result<String> {
     if blendhub_core::in_flatpak() {
         return Ok(format!("flatpak run {APP_ID}"));
+    }
+    // Inside an AppImage the program is in a folder that is gone once it closes.
+    if let Some(image) = env::var_os("APPIMAGE").filter(|p| Path::new(p).is_absolute()) {
+        return Ok(quoted(&image.to_string_lossy()));
     }
     Ok(quoted(&env::current_exe()?.to_string_lossy()))
 }

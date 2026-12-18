@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes cargo-sources.json, the crates that the Flatpak build needs offline, from Cargo.lock.
 
-Run from the project folder after Cargo.lock changes: python3 build-aux/flatpak/cargo-sources.py
+Run from the project folder after Cargo.lock changes: python3 packaging/flatpak/cargo-sources.py
 """
 import json
 import pathlib
@@ -35,5 +35,5 @@ sources.append({
     'dest': 'cargo',
     'dest-filename': 'config.toml',
 })
-(ROOT / 'build-aux' / 'flatpak' / 'cargo-sources.json').write_text(json.dumps(sources, indent=1) + '\n')
+(ROOT / 'packaging' / 'flatpak' / 'cargo-sources.json').write_text(json.dumps(sources, indent=1) + '\n')
 print(f'{len(sources) // 2} crates')

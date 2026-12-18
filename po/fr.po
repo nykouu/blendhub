@@ -6,8 +6,8 @@ msgstr ""
 "PO-Revision-Date: 2026-12-18\n"
 "Last-Translator: Blendhub contributors\n"
 "Language-Team: French\n"
-"MIME-Version: 1.0\n"
 "Language: fr\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
@@ -40,7 +40,7 @@ msgstr "Bforartists et UPBGE, des programmes tirés de Blender"
 msgid "No Blender installed yet"
 msgstr "Aucun Blender installé pour l’instant"
 
-#: crates/blendhub/src/builds.rs:331 crates/blendhub/src/resources.rs:647
+#: crates/blendhub/src/builds.rs:331 crates/blendhub/src/resources.rs:659
 msgid "No matches"
 msgstr "Aucun résultat"
 
@@ -62,7 +62,10 @@ msgstr "Les fichiers ont disparu"
 msgid "newer build available"
 msgstr "compilation plus récente disponible"
 
-#: crates/blendhub/src/builds.rs:379 crates/blendhub/src/builds.rs:472 crates/blendhub/src/downloads.rs:137 crates/blendhub/src/resource.rs:130 crates/blendhub/src/resource.rs:275 crates/blendhub/src/resources.rs:607
+#: crates/blendhub/src/builds.rs:379 crates/blendhub/src/builds.rs:472
+#: crates/blendhub/src/downloads.rs:137 crates/blendhub/src/resource.rs:130
+#: crates/blendhub/src/resource.rs:275 crates/blendhub/src/resources.rs:607
+#: crates/blendhub/src/resources.rs:611
 msgid "Update"
 msgstr "Mettre à jour"
 
@@ -81,7 +84,8 @@ msgstr "_Lancer sans instance"
 msgid "_Open Folder"
 msgstr "_Ouvrir le dossier"
 
-#: crates/blendhub/src/builds.rs:400 crates/blendhub/src/instances.rs:310 crates/blendhub/src/resource.rs:20
+#: crates/blendhub/src/builds.rs:400 crates/blendhub/src/instances.rs:314
+#: crates/blendhub/src/resource.rs:20
 msgid "Move to _Trash…"
 msgstr "Mettre à la _corbeille…"
 
@@ -90,7 +94,8 @@ msgstr "Mettre à la _corbeille…"
 msgid "_Remove from List"
 msgstr "_Retirer de la liste"
 
-#: crates/blendhub/src/builds.rs:407 crates/blendhub/src/details.rs:25 crates/blendhub/src/instances.rs:211 crates/blendhub/src/resource.rs:24
+#: crates/blendhub/src/builds.rs:407 crates/blendhub/src/details.rs:25
+#: crates/blendhub/src/instances.rs:214 crates/blendhub/src/resource.rs:24
 msgid "More Actions"
 msgstr "Plus d’actions"
 
@@ -115,132 +120,151 @@ msgstr "En attente"
 msgid "Download"
 msgstr "Télécharger"
 
-#: crates/blendhub/src/builds.rs:492
+#: crates/blendhub/src/builds.rs:494
 msgid "Bforartists and UPBGE offer no builds for this computer at the moment"
-msgstr "Bforartists et UPBGE ne proposent pour l’instant aucune compilation pour cet ordinateur"
+msgstr ""
+"Bforartists et UPBGE ne proposent pour l’instant aucune compilation pour cet"
+" ordinateur"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:494
+#: crates/blendhub/src/builds.rs:496
 msgid "blender.org offers no {0} builds for Linux at the moment"
-msgstr "blender.org ne propose pour l’instant aucune compilation de type {0} pour Linux"
+msgstr ""
+"blender.org ne propose pour l’instant aucune compilation de type {0} pour "
+"Linux"
 
-#: crates/blendhub/src/builds.rs:497
+#: crates/blendhub/src/builds.rs:499
 msgid "No Builds Right Now"
 msgstr "Aucune compilation pour l’instant"
 
-#: crates/blendhub/src/builds.rs:499 crates/blendhub/src/resources.rs:385
+#: crates/blendhub/src/builds.rs:501 crates/blendhub/src/resources.rs:385
 msgid "No Matches"
 msgstr "Aucun résultat"
 
-#: crates/blendhub/src/builds.rs:499
+#: crates/blendhub/src/builds.rs:501
 msgid "Try another version number or name"
 msgstr "Essayez un autre numéro de version ou un autre nom"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:557 crates/blendhub/src/open_with.rs:124 crates/blendhub/src/welcome.rs:130
+#: crates/blendhub/src/builds.rs:559 crates/blendhub/src/open_with.rs:124
+#: crates/blendhub/src/welcome.rs:130
 msgid "Blender {0}"
 msgstr "Blender {0}"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:566
+#: crates/blendhub/src/builds.rs:568
 msgid "{0} is ready"
 msgstr "{0} est prêt"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:567
+#: crates/blendhub/src/builds.rs:569
 msgid "{0} is ready, but no checksum was published for it"
 msgstr "{0} est prêt, mais aucune somme de contrôle n’a été publiée"
 
-#: crates/blendhub/src/builds.rs:568
+#: crates/blendhub/src/builds.rs:570
 msgid "Download stopped. It continues where it left off next time"
-msgstr "Téléchargement arrêté. Il reprendra là où il s’est arrêté la prochaine fois"
+msgstr ""
+"Téléchargement arrêté. Il reprendra là où il s’est arrêté la prochaine fois"
 
-#: crates/blendhub/src/builds.rs:596 crates/blendhub/src/welcome.rs:245
+#: crates/blendhub/src/builds.rs:598 crates/blendhub/src/welcome.rs:245
 msgid "Choose a Blender Folder"
 msgstr "Choisir un dossier Blender"
 
-#: crates/blendhub/src/builds.rs:596 crates/blendhub/src/welcome.rs:245
+#: crates/blendhub/src/builds.rs:598 crates/blendhub/src/welcome.rs:245
 msgid "Add"
 msgstr "Ajouter"
 
-#: crates/blendhub/src/builds.rs:601
+#: crates/blendhub/src/builds.rs:603
 msgid "Choose a folder on this computer"
 msgstr "Choisissez un dossier de cet ordinateur"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:609 crates/blendhub/src/welcome.rs:264
+#: crates/blendhub/src/builds.rs:611 crates/blendhub/src/welcome.rs:264
 msgid "{0} is in the list"
 msgstr "{0} est dans la liste"
 
-#: crates/blendhub/src/builds.rs:611 crates/blendhub/src/changes.rs:305 crates/blendhub/src/changes.rs:336 crates/blendhub/src/connect.rs:193 crates/blendhub/src/dialogs.rs:179 crates/blendhub/src/instances.rs:364 crates/blendhub/src/resource.rs:552 crates/blendhub/src/secrets.rs:104
+#: crates/blendhub/src/builds.rs:613 crates/blendhub/src/changes.rs:305
+#: crates/blendhub/src/changes.rs:336 crates/blendhub/src/connect.rs:193
+#: crates/blendhub/src/dialogs.rs:179 crates/blendhub/src/instances.rs:368
+#: crates/blendhub/src/resource.rs:552 crates/blendhub/src/secrets.rs:104
 msgid "Something went wrong"
 msgstr "Une erreur s’est produite"
 
-#: crates/blendhub/src/builds.rs:626 crates/blendhub/src/details.rs:268 crates/blendhub/src/instances.rs:372 crates/blendhub-core/src/error.rs:62
+#: crates/blendhub/src/builds.rs:628 crates/blendhub/src/details.rs:268
+#: crates/blendhub/src/instances.rs:376 crates/blendhub-core/src/error.rs:62
 msgid "Close this Blender first"
 msgstr "Fermez d’abord ce Blender"
 
-#: crates/blendhub/src/builds.rs:637
+#: crates/blendhub/src/builds.rs:639
 msgid "Blender settings and files are not affected."
 msgstr "Les paramètres et fichiers de Blender ne sont pas touchés."
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:639
-msgid "Used by {0}. Settings stay, but another build has to be chosen before launching."
-msgstr "Utilisée par {0}. Les paramètres restent, mais il faudra choisir une autre compilation avant de lancer."
+#: crates/blendhub/src/builds.rs:641
+msgid ""
+"Used by {0}. Settings stay, but another build has to be chosen before "
+"launching."
+msgstr ""
+"Utilisée par {0}. Les paramètres restent, mais il faudra choisir une autre "
+"compilation avant de lancer."
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:645
+#: crates/blendhub/src/builds.rs:647
 msgid "Move {0} to Trash?"
 msgstr "Mettre {0} à la corbeille ?"
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/builds.rs:650 crates/blendhub/src/connect.rs:251 crates/blendhub/src/details.rs:280 crates/blendhub/src/instances.rs:386 crates/blendhub/src/resource.rs:348
+#: crates/blendhub/src/builds.rs:652 crates/blendhub/src/connect.rs:251
+#: crates/blendhub/src/details.rs:280 crates/blendhub/src/instances.rs:390
+#: crates/blendhub/src/resource.rs:348
 msgid "_Cancel"
 msgstr "_Annuler"
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/builds.rs:650 crates/blendhub/src/instances.rs:386 crates/blendhub/src/resource.rs:348
+#: crates/blendhub/src/builds.rs:652 crates/blendhub/src/instances.rs:390
+#: crates/blendhub/src/resource.rs:348
 msgid "_Move to Trash"
 msgstr "_Mettre à la corbeille"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:658 crates/blendhub/src/instances.rs:395 crates/blendhub/src/resource.rs:355
+#: crates/blendhub/src/builds.rs:660 crates/blendhub/src/instances.rs:399
+#: crates/blendhub/src/resource.rs:355
 msgid "{0} moved to trash"
 msgstr "{0} mis à la corbeille"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:660 crates/blendhub/src/instances.rs:397 crates/blendhub/src/resource.rs:356
+#: crates/blendhub/src/builds.rs:662 crates/blendhub/src/instances.rs:401
+#: crates/blendhub/src/resource.rs:356
 msgid "Could not move to trash: {0}"
 msgstr "Impossible de mettre à la corbeille : {0}"
 
-#: crates/blendhub/src/builds.rs:700
+#: crates/blendhub/src/builds.rs:702
 msgid "Waiting for another download"
 msgstr "En attente d’un autre téléchargement"
 
-#: crates/blendhub/src/builds.rs:705
+#: crates/blendhub/src/builds.rs:707
 msgid "Cancel Download"
 msgstr "Annuler le téléchargement"
 
-#: crates/blendhub/src/builds.rs:718
+#: crates/blendhub/src/builds.rs:720
 msgid "Connecting…"
 msgstr "Connexion…"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:720
+#: crates/blendhub/src/builds.rs:722
 msgid "Downloading, {0} of {1}"
 msgstr "Téléchargement, {0} sur {1}"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:723
+#: crates/blendhub/src/builds.rs:725
 msgid "Downloading, {0}"
 msgstr "Téléchargement, {0}"
 
-#: crates/blendhub/src/builds.rs:724
+#: crates/blendhub/src/builds.rs:726
 msgid "Checking for damage…"
 msgstr "Vérification de l’intégrité…"
 
-#: crates/blendhub/src/builds.rs:725
+#: crates/blendhub/src/builds.rs:727
 msgid "Unpacking…"
 msgstr "Décompression…"
 
@@ -302,8 +326,11 @@ msgid "Nothing was changed there."
 msgstr "Rien n’y a été modifié."
 
 #: crates/blendhub/src/changes.rs:399
-msgid "Some add-ons only start when Blender has a window, so open it to check."
-msgstr "Certains modules ne démarrent que si Blender a une fenêtre : ouvrez-le pour vérifier."
+msgid ""
+"Some add-ons only start when Blender has a window, so open it to check."
+msgstr ""
+"Certains modules ne démarrent que si Blender a une fenêtre : ouvrez-le pour "
+"vérifier."
 
 #: crates/blendhub/src/changes.rs:401
 msgid "Open Blender to check whether it can be turned on there."
@@ -372,18 +399,30 @@ msgid "Add Repository"
 msgstr "Ajouter un dépôt"
 
 #: crates/blendhub/src/connect.rs:40
-msgid "Open the receipt of an extension you bought on superhivemarket.com. Under Install in Blender as Extension, copy the repository address. The Superhive API Token link there makes a token, which is shown only once."
-msgstr "Ouvrez le reçu d’une extension achetée sur superhivemarket.com. Sous « Install in Blender as Extension », copiez l’adresse du dépôt. Le lien « Superhive API Token » à cet endroit crée un jeton, qui n’est affiché qu’une fois."
+msgid ""
+"Open the receipt of an extension you bought on superhivemarket.com. Under "
+"Install in Blender as Extension, copy the repository address. The Superhive "
+"API Token link there makes a token, which is shown only once."
+msgstr ""
+"Ouvrez le reçu d’une extension achetée sur superhivemarket.com. Sous « "
+"Install in Blender as Extension », copiez l’adresse du dépôt. Le lien « "
+"Superhive API Token » à cet endroit crée un jeton, qui n’est affiché qu’une "
+"fois."
 
 #: crates/blendhub/src/connect.rs:44
-msgid "A repository in the format Blender uses, such as a creator’s own. Its address ends the way it does in Blender’s Add Remote Repository."
-msgstr "Un dépôt au format utilisé par Blender, comme celui d’un créateur. Son adresse se termine comme dans « Ajouter un dépôt distant » de Blender."
+msgid ""
+"A repository in the format Blender uses, such as a creator’s own. Its "
+"address ends the way it does in Blender’s Add Remote Repository."
+msgstr ""
+"Un dépôt au format utilisé par Blender, comme celui d’un créateur. Son "
+"adresse se termine comme dans « Ajouter un dépôt distant » de Blender."
 
 #: crates/blendhub/src/connect.rs:52
 msgid "Superhive’s Instructions"
 msgstr "Instructions de Superhive"
 
-#: crates/blendhub/src/connect.rs:58 crates/blendhub/src/details.rs:136 crates/blendhub/src/dialogs.rs:83 crates/blendhub/src/dialogs.rs:311
+#: crates/blendhub/src/connect.rs:58 crates/blendhub/src/details.rs:136
+#: crates/blendhub/src/dialogs.rs:83 crates/blendhub/src/dialogs.rs:311
 msgid "Name"
 msgstr "Nom"
 
@@ -404,14 +443,21 @@ msgid "Access Token"
 msgstr "Jeton d’accès"
 
 #: crates/blendhub/src/connect.rs:80
-msgid "The token is kept in your system keyring and only sent to this repository’s site."
-msgstr "Le jeton est conservé dans le trousseau du système et n’est envoyé qu’au site de ce dépôt."
+msgid ""
+"The token is kept in your system keyring and only sent to this repository’s "
+"site."
+msgstr ""
+"Le jeton est conservé dans le trousseau du système et n’est envoyé qu’au "
+"site de ce dépôt."
 
-#: crates/blendhub/src/connect.rs:90 crates/blendhub/src/dialogs.rs:20 crates/blendhub/src/open_with.rs:64 crates/blendhub/src/resource.rs:248 crates/blendhub/src/resource.rs:455 crates/blendhub/src/resource.rs:622
+#: crates/blendhub/src/connect.rs:90 crates/blendhub/src/dialogs.rs:20
+#: crates/blendhub/src/open_with.rs:64 crates/blendhub/src/resource.rs:248
+#: crates/blendhub/src/resource.rs:455 crates/blendhub/src/resource.rs:622
 msgid "Cancel"
 msgstr "Annuler"
 
-#: crates/blendhub/src/connect.rs:92 crates/blendhub/src/dialogs.rs:261 crates/blendhub/src/resource.rs:623
+#: crates/blendhub/src/connect.rs:92 crates/blendhub/src/dialogs.rs:261
+#: crates/blendhub/src/resource.rs:623
 msgid "Save"
 msgstr "Enregistrer"
 
@@ -454,7 +500,9 @@ msgstr "Recherche dans vos instances…"
 
 #: crates/blendhub/src/connect.rs:229
 msgid "No keyring is running, so the token is in a file only you can read"
-msgstr "Aucun trousseau n’est actif : le jeton est donc dans un fichier que vous seul pouvez lire"
+msgstr ""
+"Aucun trousseau n’est actif : le jeton est donc dans un fichier que vous "
+"seul pouvez lire"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
 #: crates/blendhub/src/connect.rs:231
@@ -467,8 +515,12 @@ msgid "Disconnect {0}?"
 msgstr "Déconnecter {0} ?"
 
 #: crates/blendhub/src/connect.rs:247
-msgid "Its token is removed from this computer. Its add-ons stay in the library and in your instances, but no longer get updates."
-msgstr "Son jeton est supprimé de cet ordinateur. Ses modules restent dans la bibliothèque et dans vos instances, mais ne reçoivent plus de mises à jour."
+msgid ""
+"Its token is removed from this computer. Its add-ons stay in the library and"
+" in your instances, but no longer get updates."
+msgstr ""
+"Son jeton est supprimé de cet ordinateur. Ses modules restent dans la "
+"bibliothèque et dans vos instances, mais ne reçoivent plus de mises à jour."
 
 #. The letter after _ is the keyboard shortcut.
 #: crates/blendhub/src/connect.rs:251
@@ -493,11 +545,11 @@ msgstr "Arrêtée"
 msgid "Could not save: {0}"
 msgstr "Impossible d’enregistrer : {0}"
 
-#: crates/blendhub/src/details.rs:102
+#: crates/blendhub/src/details.rs:102 crates/blendhub/src/instances.rs:184
 msgid "Build missing"
 msgstr "Compilation manquante"
 
-#: crates/blendhub/src/details.rs:124 crates/blendhub/src/instances.rs:203
+#: crates/blendhub/src/details.rs:124 crates/blendhub/src/instances.rs:204
 msgid "Launch"
 msgstr "Lancer"
 
@@ -539,11 +591,15 @@ msgstr "Ajouter…"
 
 #: crates/blendhub/src/details.rs:217
 msgid "Add-ons, themes and asset libraries of this instance show up here"
-msgstr "Les modules, thèmes et bibliothèques de ressources de cette instance apparaissent ici"
+msgstr ""
+"Les modules, thèmes et bibliothèques de ressources de cette instance "
+"apparaissent ici"
 
 #: crates/blendhub/src/details.rs:219
 msgid "Pinned resources keep their version when others update"
-msgstr "Les ressources épinglées gardent leur version quand les autres sont mises à jour"
+msgstr ""
+"Les ressources épinglées gardent leur version quand les autres sont mises à "
+"jour"
 
 #: crates/blendhub/src/details.rs:244 crates/blendhub/src/dialogs.rs:93
 msgid "Build"
@@ -556,8 +612,13 @@ msgstr "Utiliser {0} pour « {1} » ?"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
 #: crates/blendhub/src/details.rs:275
-msgid "Its settings and add-ons move along, but some add-ons may not work in the other version. A copy keeps the one with {0} as it is."
-msgstr "Ses paramètres et modules suivent, mais certains modules risquent de ne pas fonctionner dans l’autre version. Une copie garde celle avec {0} telle quelle."
+msgid ""
+"Its settings and add-ons move along, but some add-ons may not work in the "
+"other version. A copy keeps the one with {0} as it is."
+msgstr ""
+"Ses paramètres et modules suivent, mais certains modules risquent de ne pas "
+"fonctionner dans l’autre version. Une copie garde celle avec {0} telle "
+"quelle."
 
 #. The letter after _ is the keyboard shortcut.
 #: crates/blendhub/src/details.rs:281
@@ -581,7 +642,9 @@ msgstr "{0} utilise maintenant Blender {1}"
 
 #: crates/blendhub/src/dialogs.rs:77
 msgid "Download Blender first, or add one that is on this computer"
-msgstr "Téléchargez d’abord Blender, ou ajoutez-en un qui se trouve sur cet ordinateur"
+msgstr ""
+"Téléchargez d’abord Blender, ou ajoutez-en un qui se trouve sur cet "
+"ordinateur"
 
 #: crates/blendhub/src/dialogs.rs:101
 msgid "Start Fresh"
@@ -617,7 +680,7 @@ msgid "Create"
 msgstr "Créer"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/dialogs.rs:170 crates/blendhub/src/instances.rs:362
+#: crates/blendhub/src/dialogs.rs:170 crates/blendhub/src/instances.rs:366
 msgid "{0} created"
 msgstr "{0} créée"
 
@@ -741,10 +804,16 @@ msgid "Close Blendhub After Launching"
 msgstr "Fermer Blendhub après le lancement"
 
 #: crates/blendhub/src/dialogs.rs:450
-msgid "Blendhub quits once Blender is open. Add-on changes that wait for Blender to close are made the next time Blendhub opens"
-msgstr "Blendhub se ferme dès que Blender est ouvert. Les modifications de modules qui attendent la fermeture de Blender sont faites à la prochaine ouverture de Blendhub"
+msgid ""
+"Blendhub quits once Blender is open. Add-on changes that wait for Blender to"
+" close are made the next time Blendhub opens"
+msgstr ""
+"Blendhub se ferme dès que Blender est ouvert. Les modifications de modules "
+"qui attendent la fermeture de Blender sont faites à la prochaine ouverture "
+"de Blendhub"
 
-#: crates/blendhub/src/dialogs.rs:457 crates/blendhub/src/resources.rs:38 crates/blendhub/src/resources.rs:428
+#: crates/blendhub/src/dialogs.rs:457 crates/blendhub/src/resources.rs:38
+#: crates/blendhub/src/resources.rs:428
 msgid "Updates"
 msgstr "Mises à jour"
 
@@ -753,8 +822,14 @@ msgid "Watch the Downloads Folder"
 msgstr "Surveiller le dossier Téléchargements"
 
 #: crates/blendhub/src/dialogs.rs:460
-msgid "Adds new versions of resources in the library when they arrive, such as ones from Gumroad. Without this, the folder is watched for an hour after Get Update"
-msgstr "Ajoute les nouvelles versions des ressources de la bibliothèque dès leur arrivée, par exemple depuis Gumroad. Sans cela, le dossier est surveillé pendant une heure après « Obtenir la mise à jour »"
+msgid ""
+"Adds new versions of resources in the library when they arrive, such as ones"
+" from Gumroad. Without this, the folder is watched for an hour after Get "
+"Update"
+msgstr ""
+"Ajoute les nouvelles versions des ressources de la bibliothèque dès leur "
+"arrivée, par exemple depuis Gumroad. Sans cela, le dossier est surveillé "
+"pendant une heure après « Obtenir la mise à jour »"
 
 #: crates/blendhub/src/dialogs.rs:475
 msgid "Storage"
@@ -777,12 +852,18 @@ msgid "Add a product page or GitHub project first"
 msgstr "Ajoutez d’abord une page de produit ou un projet GitHub"
 
 #: crates/blendhub/src/downloads.rs:50
-msgid "Save the new version in your Downloads folder. Blendhub adds it when it arrives"
-msgstr "Enregistrez la nouvelle version dans votre dossier Téléchargements. Blendhub l’ajoute dès son arrivée"
+msgid ""
+"Save the new version in your Downloads folder. Blendhub adds it when it "
+"arrives"
+msgstr ""
+"Enregistrez la nouvelle version dans votre dossier Téléchargements. Blendhub"
+" l’ajoute dès son arrivée"
 
 #: crates/blendhub/src/downloads.rs:52
 msgid "No Downloads folder was found. Add the new version with the + button"
-msgstr "Aucun dossier Téléchargements trouvé. Ajoutez la nouvelle version avec le bouton +"
+msgstr ""
+"Aucun dossier Téléchargements trouvé. Ajoutez la nouvelle version avec le "
+"bouton +"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
 #: crates/blendhub/src/downloads.rs:84
@@ -790,7 +871,8 @@ msgid "The Downloads folder cannot be watched: {0}"
 msgstr "Impossible de surveiller le dossier Téléchargements : {0}"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/downloads.rs:132 crates/blendhub/src/resource.rs:665 crates/blendhub/src/resources.rs:698 crates/blendhub/src/resources.rs:822
+#: crates/blendhub/src/downloads.rs:132 crates/blendhub/src/resource.rs:665
+#: crates/blendhub/src/resources.rs:710 crates/blendhub/src/resources.rs:834
 msgid "{0} {1} is in the library"
 msgstr "{0} {1} est dans la bibliothèque"
 
@@ -830,81 +912,81 @@ msgstr "En cours"
 msgid "Details"
 msgstr "Détails"
 
-#. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/instances.rs:184
-msgid "{0}, details"
-msgstr "{0}, détails"
-
-#: crates/blendhub/src/instances.rs:195
+#: crates/blendhub/src/instances.rs:196
 msgid "Its build is gone"
 msgstr "Sa compilation a disparu"
 
-#: crates/blendhub/src/instances.rs:196
+#: crates/blendhub/src/instances.rs:197
 msgid "Not used yet"
 msgstr "Pas encore utilisée"
 
-#: crates/blendhub/src/instances.rs:198
+#: crates/blendhub/src/instances.rs:199
 msgid "Used today"
 msgstr "Utilisée aujourd’hui"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/instances.rs:200
+#: crates/blendhub/src/instances.rs:201
 msgid "Used {0}"
 msgstr "Utilisée le {0}"
 
-#: crates/blendhub/src/instances.rs:280 crates/blendhub/src/open_with.rs:65
+#: crates/blendhub/src/instances.rs:284 crates/blendhub/src/open_with.rs:65
 msgid "Open"
 msgstr "Ouvrir"
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/instances.rs:303
+#: crates/blendhub/src/instances.rs:307
 msgid "_Details"
 msgstr "_Détails"
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/instances.rs:304
+#: crates/blendhub/src/instances.rs:308
 msgid "_Launch Options…"
 msgstr "Options de _lancement…"
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/instances.rs:306
+#: crates/blendhub/src/instances.rs:310
 msgid "D_uplicate"
 msgstr "D_upliquer"
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/instances.rs:307
+#: crates/blendhub/src/instances.rs:311
 msgid "Show in _App List"
 msgstr "Afficher dans la liste des _applications"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/instances.rs:343
+#: crates/blendhub/src/instances.rs:347
 msgid "{0} removed from the app list"
 msgstr "{0} retirée de la liste des applications"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/instances.rs:345
+#: crates/blendhub/src/instances.rs:349
 msgid "Could not add it: {0}"
 msgstr "Impossible de l’ajouter : {0}"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/instances.rs:347
+#: crates/blendhub/src/instances.rs:351
 msgid "{0} added to the app list"
 msgstr "{0} ajoutée à la liste des applications"
 
-#: crates/blendhub/src/instances.rs:357
+#: crates/blendhub/src/instances.rs:361
 msgid "Choose another build for it first"
 msgstr "Choisissez-lui d’abord une autre compilation"
 
-#: crates/blendhub/src/instances.rs:376
-msgid "Its settings and add-ons go to the trash. The Blender build and .blend files stay."
-msgstr "Ses paramètres et modules vont à la corbeille. La compilation de Blender et les fichiers .blend restent."
+#: crates/blendhub/src/instances.rs:380
+msgid ""
+"Its settings and add-ons go to the trash. The Blender build and .blend files"
+" stay."
+msgstr ""
+"Ses paramètres et modules vont à la corbeille. La compilation de Blender et "
+"les fichiers .blend restent."
 
-#: crates/blendhub/src/instances.rs:378
+#: crates/blendhub/src/instances.rs:382
 msgid "Blender settings, builds and .blend files stay."
-msgstr "Les paramètres de Blender, les compilations et les fichiers .blend restent."
+msgstr ""
+"Les paramètres de Blender, les compilations et les fichiers .blend restent."
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/instances.rs:381 crates/blendhub/src/resource.rs:343
+#: crates/blendhub/src/instances.rs:385 crates/blendhub/src/resource.rs:343
 msgid "Move “{0}” to Trash?"
 msgstr "Mettre « {0} » à la corbeille ?"
 
@@ -917,11 +999,11 @@ msgid "Open an instance without showing Blendhub"
 msgstr "Ouvrir une instance sans afficher Blendhub"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/main.rs:103
+#: crates/blendhub/src/main.rs:119
 msgid "{0} does not exist"
 msgstr "{0} n’existe pas"
 
-#: crates/blendhub/src/main.rs:110
+#: crates/blendhub/src/main.rs:126
 msgid "Create an instance first, then open the file again"
 msgstr "Créez d’abord une instance, puis rouvrez le fichier"
 
@@ -939,8 +1021,11 @@ msgid "The Blender version of this file could not be read"
 msgstr "Impossible de lire la version de Blender de ce fichier"
 
 #: crates/blendhub/src/open_with.rs:98
-msgid "This Blender is older than the file. Newer data may be lost when saving."
-msgstr "Ce Blender est plus ancien que le fichier. Des données plus récentes peuvent être perdues à l’enregistrement."
+msgid ""
+"This Blender is older than the file. Newer data may be lost when saving."
+msgstr ""
+"Ce Blender est plus ancien que le fichier. Des données plus récentes peuvent"
+" être perdues à l’enregistrement."
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
 #: crates/blendhub/src/open_with.rs:121
@@ -1022,7 +1107,8 @@ msgstr "par {0}"
 msgid "Working…"
 msgstr "En cours…"
 
-#: crates/blendhub/src/resource.rs:137 crates/blendhub/src/resources.rs:612
+#: crates/blendhub/src/resource.rs:137 crates/blendhub/src/resources.rs:618
+#: crates/blendhub/src/resources.rs:622
 msgid "Get Update"
 msgstr "Obtenir la mise à jour"
 
@@ -1050,15 +1136,20 @@ msgstr "Installé dans"
 
 #: crates/blendhub/src/resource.rs:173
 msgid "Pinned instances keep their version when others update"
-msgstr "Les instances épinglées gardent leur version quand les autres sont mises à jour"
+msgstr ""
+"Les instances épinglées gardent leur version quand les autres sont mises à "
+"jour"
 
 #: crates/blendhub/src/resource.rs:185
 msgid "About"
 msgstr "À propos"
 
 #: crates/blendhub/src/resource.rs:193
-msgid "Older add-ons do not say. Like all add-ons, it can use everything you can"
-msgstr "Les anciens modules ne le précisent pas. Comme tous les modules, il peut utiliser tout ce que vous pouvez utiliser"
+msgid ""
+"Older add-ons do not say. Like all add-ons, it can use everything you can"
+msgstr ""
+"Les anciens modules ne le précisent pas. Comme tous les modules, il peut "
+"utiliser tout ce que vous pouvez utiliser"
 
 #: crates/blendhub/src/resource.rs:194
 msgid "Nothing"
@@ -1117,7 +1208,9 @@ msgstr "Versions"
 
 #: crates/blendhub/src/resource.rs:287
 msgid "Every version that was used stays in the library, for going back"
-msgstr "Chaque version utilisée reste dans la bibliothèque, pour pouvoir revenir en arrière"
+msgstr ""
+"Chaque version utilisée reste dans la bibliothèque, pour pouvoir revenir en "
+"arrière"
 
 #: crates/blendhub/src/resource.rs:293
 msgid "In the library"
@@ -1154,8 +1247,12 @@ msgid "All its versions leave the library."
 msgstr "Toutes ses versions quittent la bibliothèque."
 
 #: crates/blendhub/src/resource.rs:338
-msgid "All its versions leave the library, so going back to an older one is no longer possible. Instances keep what they have."
-msgstr "Toutes ses versions quittent la bibliothèque : revenir à une version plus ancienne ne sera plus possible. Les instances gardent ce qu’elles ont."
+msgid ""
+"All its versions leave the library, so going back to an older one is no "
+"longer possible. Instances keep what they have."
+msgstr ""
+"Toutes ses versions quittent la bibliothèque : revenir à une version plus "
+"ancienne ne sera plus possible. Les instances gardent ce qu’elles ont."
 
 #: crates/blendhub/src/resource.rs:399
 msgid "Not available for it"
@@ -1176,7 +1273,9 @@ msgstr "Créez d’abord une instance. Il peut déjà aller dans la bibliothèqu
 
 #: crates/blendhub/src/resource.rs:443
 msgid "Instances that go back are pinned, so that they stay on this version"
-msgstr "Les instances qui reviennent en arrière sont épinglées, pour rester sur cette version"
+msgstr ""
+"Les instances qui reviennent en arrière sont épinglées, pour rester sur "
+"cette version"
 
 #: crates/blendhub/src/resource.rs:445
 msgid "Removing it from an instance also removes its preferences there"
@@ -1209,17 +1308,29 @@ msgid "{0} is in the library"
 msgstr "{0} est dans la bibliothèque"
 
 #: crates/blendhub/src/resource.rs:571
-msgid "Add a GitHub project or a shop page, such as one on Gumroad, to hear about new versions"
-msgstr "Ajoutez un projet GitHub ou une page de boutique, par exemple sur Gumroad, pour être informé des nouvelles versions"
+msgid ""
+"Add a GitHub project or a shop page, such as one on Gumroad, to hear about "
+"new versions"
+msgstr ""
+"Ajoutez un projet GitHub ou une page de boutique, par exemple sur Gumroad, "
+"pour être informé des nouvelles versions"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
 #: crates/blendhub/src/resource.rs:573
-msgid "Version {0} is out. Get Update opens its page, and Blendhub adds the file when it arrives in the Downloads folder"
-msgstr "La version {0} est sortie. « Obtenir la mise à jour » ouvre sa page, et Blendhub ajoute le fichier dès son arrivée dans le dossier Téléchargements"
+msgid ""
+"Version {0} is out. Get Update opens its page, and Blendhub adds the file "
+"when it arrives in the Downloads folder"
+msgstr ""
+"La version {0} est sortie. « Obtenir la mise à jour » ouvre sa page, et "
+"Blendhub ajoute le fichier dès son arrivée dans le dossier Téléchargements"
 
 #: crates/blendhub/src/resource.rs:578
-msgid "Get new versions from the shop page. Blendhub adds them when they arrive in the Downloads folder"
-msgstr "Récupérez les nouvelles versions sur la page de la boutique. Blendhub les ajoute dès leur arrivée dans le dossier Téléchargements"
+msgid ""
+"Get new versions from the shop page. Blendhub adds them when they arrive in "
+"the Downloads folder"
+msgstr ""
+"Récupérez les nouvelles versions sur la page de la boutique. Blendhub les "
+"ajoute dès leur arrivée dans le dossier Téléchargements"
 
 #: crates/blendhub/src/resource.rs:581
 msgid "New releases are added to the library by themselves"
@@ -1242,8 +1353,12 @@ msgid "GitHub Project, Such as owner/name"
 msgstr "Projet GitHub, sous la forme propriétaire/nom"
 
 #: crates/blendhub/src/resource.rs:614
-msgid "A project that only publishes its versions works too: Blendhub then says when a new one is out"
-msgstr "Un projet qui ne publie que ses versions convient aussi : Blendhub signale alors la sortie d’une nouvelle"
+msgid ""
+"A project that only publishes its versions works too: Blendhub then says "
+"when a new one is out"
+msgstr ""
+"Un projet qui ne publie que ses versions convient aussi : Blendhub signale "
+"alors la sortie d’une nouvelle"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
 #: crates/blendhub/src/resource.rs:667
@@ -1329,15 +1444,21 @@ msgstr "Rien de local pour l’instant"
 
 #: crates/blendhub/src/resources.rs:396
 msgid "Drop an add-on, theme or asset library here, or use the + button"
-msgstr "Déposez ici un module, un thème ou une bibliothèque de ressources, ou utilisez le bouton +"
+msgstr ""
+"Déposez ici un module, un thème ou une bibliothèque de ressources, ou "
+"utilisez le bouton +"
 
 #: crates/blendhub/src/resources.rs:401
 msgid "No Resources Yet"
 msgstr "Aucune ressource pour l’instant"
 
 #: crates/blendhub/src/resources.rs:402
-msgid "Drop an add-on, theme or asset library here, or look through Blender’s own collection"
-msgstr "Déposez ici un module, un thème ou une bibliothèque de ressources, ou parcourez la collection de Blender"
+msgid ""
+"Drop an add-on, theme or asset library here, or look through Blender’s own "
+"collection"
+msgstr ""
+"Déposez ici un module, un thème ou une bibliothèque de ressources, ou "
+"parcourez la collection de Blender"
 
 #: crates/blendhub/src/resources.rs:403
 msgid "Browse Blender Extensions"
@@ -1358,7 +1479,9 @@ msgstr "Dans la bibliothèque"
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
 #: crates/blendhub/src/resources.rs:447
 msgid "{0}: {1}. Updates from there may be missing. Press F5 to try again"
-msgstr "{0} : {1}. Des mises à jour de cette source peuvent manquer. Appuyez sur F5 pour réessayer"
+msgstr ""
+"{0} : {1}. Des mises à jour de cette source peuvent manquer. Appuyez sur F5 "
+"pour réessayer"
 
 #: crates/blendhub/src/resources.rs:459
 msgid "Checking…"
@@ -1381,10 +1504,13 @@ msgid "Not in the Library Yet"
 msgstr "Pas encore dans la bibliothèque"
 
 #: crates/blendhub/src/resources.rs:511
-msgid "Purchases that are Blender extensions. Older add-ons are added as files"
-msgstr "Achats qui sont des extensions Blender. Les anciens modules sont ajoutés comme fichiers"
+msgid ""
+"Purchases that are Blender extensions. Older add-ons are added as files"
+msgstr ""
+"Achats qui sont des extensions Blender. Les anciens modules sont ajoutés "
+"comme fichiers"
 
-#: crates/blendhub/src/resources.rs:525 crates/blendhub/src/resources.rs:646
+#: crates/blendhub/src/resources.rs:525 crates/blendhub/src/resources.rs:658
 msgid "Loading…"
 msgstr "Chargement…"
 
@@ -1416,66 +1542,68 @@ msgid "{0}, when Blender closes"
 msgstr "{0}, à la fermeture de Blender"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/resources.rs:645
+#: crates/blendhub/src/resources.rs:657
 msgid "{0}. Press F5 to try again"
 msgstr "{0}. Appuyez sur F5 pour réessayer"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/resources.rs:648
+#: crates/blendhub/src/resources.rs:660
 msgid "{0}. This is the last list that was received"
 msgstr "{0}. C’est la dernière liste reçue"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/resources.rs:649
+#: crates/blendhub/src/resources.rs:661
 msgid "{0} of {1}"
 msgstr "{0} sur {1}"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/resources.rs:700
+#: crates/blendhub/src/resources.rs:712
 msgid "{0} resource is in the library"
 msgid_plural "{0} resources are in the library"
 msgstr[0] "{0} ressource est dans la bibliothèque"
 msgstr[1] "{0} ressources sont dans la bibliothèque"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/resources.rs:707
+#: crates/blendhub/src/resources.rs:719
 msgid "{0} of {1} could not be added. {2}"
 msgstr "{0} sur {1} n’ont pas pu être ajoutés. {2}"
 
-#: crates/blendhub/src/resources.rs:736 crates/blendhub/src/resources.rs:773
+#: crates/blendhub/src/resources.rs:748 crates/blendhub/src/resources.rs:785
 msgid "Add Resource"
 msgstr "Ajouter une ressource"
 
-#: crates/blendhub/src/resources.rs:737
+#: crates/blendhub/src/resources.rs:749
 msgid "Choose File…"
 msgstr "Choisir un fichier…"
 
-#: crates/blendhub/src/resources.rs:738
+#: crates/blendhub/src/resources.rs:750
 msgid "Choose Folder…"
 msgstr "Choisir un dossier…"
 
-#: crates/blendhub/src/resources.rs:743
+#: crates/blendhub/src/resources.rs:755
 msgid "Or a GitHub Project, Such as owner/name"
 msgstr "Ou un projet GitHub, sous la forme propriétaire/nom"
 
-#: crates/blendhub/src/resources.rs:751
+#: crates/blendhub/src/resources.rs:763
 msgid "Drop an Add-on, Theme or Asset Library Here"
 msgstr "Déposez ici un module, un thème ou une bibliothèque de ressources"
 
-#: crates/blendhub/src/resources.rs:752
+#: crates/blendhub/src/resources.rs:764
 msgid "A zip, a Python file or a folder"
 msgstr "Un zip, un fichier Python ou un dossier"
 
-#: crates/blendhub/src/resources.rs:784
+#: crates/blendhub/src/resources.rs:796
 msgid "Add-ons, Themes and Asset Libraries"
 msgstr "Modules, thèmes et bibliothèques de ressources"
 
-#: crates/blendhub/src/resources.rs:807
+#: crates/blendhub/src/resources.rs:819
 msgid "Enter a project as owner/name, or its address on github.com"
-msgstr "Saisissez un projet sous la forme propriétaire/nom, ou son adresse sur github.com"
+msgstr ""
+"Saisissez un projet sous la forme propriétaire/nom, ou son adresse sur "
+"github.com"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/resources.rs:828
+#: crates/blendhub/src/resources.rs:840
 msgid "It could not be added: {0}"
 msgstr "Impossible de l’ajouter : {0}"
 
@@ -1508,7 +1636,8 @@ msgstr "Aucun terminal trouvé, ouverture sans terminal"
 
 #: crates/blendhub/src/state.rs:120
 msgid "The arguments in Launch Options have an open quote"
-msgstr "Les arguments des options de lancement contiennent un guillemet non fermé"
+msgstr ""
+"Les arguments des options de lancement contiennent un guillemet non fermé"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
 #: crates/blendhub/src/state.rs:123
@@ -1516,27 +1645,34 @@ msgid "{0} in {1}"
 msgstr "{0} dans {1}"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/state.rs:137
+#: crates/blendhub/src/state.rs:139
 msgid "Blender could not be opened: {0}"
 msgstr "Impossible d’ouvrir Blender : {0}"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/state.rs:139
+#: crates/blendhub/src/state.rs:141
 msgid "Opening {0}…"
 msgstr "Ouverture de {0}…"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/state.rs:162
+#: crates/blendhub/src/state.rs:164
 msgid "{0} closed right away. Its launch options may be the cause"
-msgstr "{0} s’est fermé aussitôt. Ses options de lancement en sont peut-être la cause"
+msgstr ""
+"{0} s’est fermé aussitôt. Ses options de lancement en sont peut-être la "
+"cause"
 
 #: crates/blendhub/src/welcome.rs:54
 msgid "Welcome"
 msgstr "Bienvenue"
 
 #: crates/blendhub/src/welcome.rs:60
-msgid "Keep several versions of Blender side by side. Each instance has its own settings and add-ons, so a change in one never breaks another."
-msgstr "Gardez plusieurs versions de Blender côte à côte. Chaque instance a ses propres paramètres et modules : un changement dans l’une ne casse jamais une autre."
+msgid ""
+"Keep several versions of Blender side by side. Each instance has its own "
+"settings and add-ons, so a change in one never breaks another."
+msgstr ""
+"Gardez plusieurs versions de Blender côte à côte. Chaque instance a ses "
+"propres paramètres et modules : un changement dans l’une ne casse jamais une"
+" autre."
 
 #: crates/blendhub/src/welcome.rs:67
 msgid "Choose a First Blender"
@@ -1544,7 +1680,8 @@ msgstr "Choisissez un premier Blender"
 
 #: crates/blendhub/src/welcome.rs:67
 msgid "Others can be added any time on the Builds page."
-msgstr "Vous pourrez en ajouter d’autres à tout moment sur la page Compilations."
+msgstr ""
+"Vous pourrez en ajouter d’autres à tout moment sur la page Compilations."
 
 #: crates/blendhub/src/welcome.rs:69
 msgid "Looking for the newest releases…"
@@ -1606,7 +1743,8 @@ msgstr "Les deux peuvent être modifiés plus tard dans les Préférences."
 
 #: crates/blendhub/src/welcome.rs:168
 msgid "Asks which instance to use, and remembers the answer if you like"
-msgstr "Demande quelle instance utiliser et retient la réponse si vous le souhaitez"
+msgstr ""
+"Demande quelle instance utiliser et retient la réponse si vous le souhaitez"
 
 #. The letter after _ is the keyboard shortcut.
 #: crates/blendhub/src/welcome.rs:180
@@ -1678,7 +1816,8 @@ msgstr "Menu principal"
 msgid "Search"
 msgstr "Rechercher"
 
-#: crates/blendhub/src/window.rs:75 crates/blendhub/src/window.rs:80 crates/blendhub/src/window.rs:223
+#: crates/blendhub/src/window.rs:75 crates/blendhub/src/window.rs:80
+#: crates/blendhub/src/window.rs:223
 msgid "Blendhub"
 msgstr "Blendhub"
 
@@ -1711,8 +1850,14 @@ msgid "Search instances and files"
 msgstr "Rechercher des instances et des fichiers"
 
 #: crates/blendhub/src/window.rs:228
-msgid "Download, launch and manage Blender.\n\nNot affiliated with the Blender Foundation."
-msgstr "Téléchargez, lancez et gérez Blender.\n\nSans lien avec la Blender Foundation."
+msgid ""
+"Download, launch and manage Blender.\n"
+"\n"
+"Not affiliated with the Blender Foundation."
+msgstr ""
+"Téléchargez, lancez et gérez Blender.\n"
+"\n"
+"Sans lien avec la Blender Foundation."
 
 #: crates/blendhub-core/src/build.rs:57
 msgid "Stable"
@@ -1742,12 +1887,13 @@ msgstr "Blender n’a pas fait la modification et n’a donné aucune raison"
 msgid "It did not start during the update"
 msgstr "Il n’a pas démarré pendant la mise à jour"
 
-#: crates/blendhub-core/src/change.rs:230 crates/blendhub-core/src/repository.rs:121
+#: crates/blendhub-core/src/change.rs:232
+#: crates/blendhub-core/src/repository.rs:120
 msgid "Blender took too long"
 msgstr "Blender a mis trop de temps"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub-core/src/change.rs:235
+#: crates/blendhub-core/src/change.rs:237
 msgid "Blender stopped before it was done ({0})"
 msgstr "Blender s’est arrêté avant d’avoir fini ({0})"
 
@@ -1774,7 +1920,9 @@ msgstr "Le serveur a répondu avec l’erreur {0}"
 
 #: crates/blendhub-core/src/error.rs:49
 msgid "blender.org asked for a browser check. Try again in a few minutes"
-msgstr "blender.org a demandé une vérification du navigateur. Réessayez dans quelques minutes"
+msgstr ""
+"blender.org a demandé une vérification du navigateur. Réessayez dans "
+"quelques minutes"
 
 #: crates/blendhub-core/src/error.rs:51
 msgid "The server sent an unexpected answer"
@@ -1865,12 +2013,57 @@ msgstr "Ce n’est pas un fichier zip, ou il est endommagé"
 
 #: crates/blendhub-core/src/package.rs:263
 msgid "No add-on, theme or asset library was found in this folder"
-msgstr "Aucun module, thème ni bibliothèque de ressources n’a été trouvé dans ce dossier"
+msgstr ""
+"Aucun module, thème ni bibliothèque de ressources n’a été trouvé dans ce "
+"dossier"
 
-#: crates/blendhub-core/src/repository.rs:125
+#: crates/blendhub-core/src/repository.rs:124
 msgid "Blender gave no answer"
 msgstr "Blender n’a pas répondu"
 
 #: crates/blendhub-core/src/resources.rs:313
 msgid "The server sent a different extension"
 msgstr "Le serveur a envoyé une autre extension"
+
+#. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
+#: crates/blendhub/src/instances.rs:185
+msgid "{0}, {1}, details"
+msgstr "{0}, {1}, détails"
+
+#. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
+#: crates/blendhub/src/instances.rs:206
+msgid "Launch {0}"
+msgstr "Lancer {0}"
+
+#. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
+#: crates/blendhub/src/instances.rs:217
+msgid "More actions for {0}"
+msgstr "Plus d’actions pour {0}"
+
+#: crates/blendhub/src/main.rs:60
+msgid "Show the version and quit"
+msgstr "Afficher la version et quitter"
+
+#: crates/blendhub-core/src/instance.rs:42
+msgid "Blue"
+msgstr "Bleu"
+
+#: crates/blendhub-core/src/instance.rs:43
+msgid "Purple"
+msgstr "Violet"
+
+#: crates/blendhub-core/src/instance.rs:44
+msgid "Orange"
+msgstr "Orange"
+
+#: crates/blendhub-core/src/instance.rs:45
+msgid "Red"
+msgstr "Rouge"
+
+#: crates/blendhub-core/src/instance.rs:46
+msgid "Brown"
+msgstr "Marron"
+
+#: crates/blendhub-core/src/instance.rs:47
+msgid "Gray"
+msgstr "Gris"
