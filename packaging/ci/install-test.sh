@@ -39,15 +39,15 @@ if ldd "$path" | grep "not found"; then
     exit 1
 fi
 blendhub --version
-if [ -f /usr/share/locale/es/LC_MESSAGES/blendhub.mo ]; then
-    ls /usr/share/locale/*/LC_MESSAGES/blendhub.mo
-elif grep -qs 'path-exclude=/usr/share/locale' /etc/dpkg/dpkg.cfg.d/*; then
-    # (Debian's and Ubuntu's container images leave out every translation)
-    dpkg -L blendhub | grep 'LC_MESSAGES/blendhub.mo$' || { echo "the package has no translations" >&2; exit 1; }
-else
-    echo "translations missing" >&2
-    exit 1
-fi
+# The package must have them. Most container images leave translations out
+# when installing (Arch's NoExtract, Fedora's install_langs, Debian's and
+# Ubuntu's path-exclude), so ask the package rather than the disk.
+case " $ID ${ID_LIKE:-} " in
+    *" arch "*) files="pacman -Qlq blendhub" ;;
+    *" debian "*|*" ubuntu "*) files="dpkg -L blendhub" ;;
+    *) files="rpm -ql blendhub" ;;
+esac
+$files | grep 'LC_MESSAGES/blendhub.mo$' || { echo "the package has no translations" >&2; exit 1; }
 # Still running when the timeout stopped it (124) means it started.
 Xvfb :99 -screen 0 1280x800x24 > /dev/null 2>&1 &
 sleep 2

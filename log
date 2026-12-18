@@ -1,0 +1,6 @@
+libEGL warning: DRI3 error: Could not get DRI3 device
+libEGL warning: Ensure your X server supports DRI3 to get accelerated rendering
+
+(blendhub:752): blendhub-WARNING **: 00:22:26.781: build list: Network("CONNECT proxy failed: proxy server responded 403/403")
+
+(blendhub:752): blendhub-WARNING **: 00:22:26.783: Blender.org: Network("CONNECT proxy failed: proxy server responded 403/403")

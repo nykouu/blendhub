@@ -35,5 +35,6 @@ jobs:
           packaging/check-version.sh "$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n1)"
       - name: The Flatpak's list of crates matches Cargo.lock
         run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           python3 packaging/flatpak/cargo-sources.py
           git diff --exit-code packaging/flatpak/cargo-sources.json
