@@ -21,7 +21,9 @@ case " $ID ${ID_LIKE:-} " in
         apt-get install -y --no-install-recommends xvfb ;;
     *" fedora "*)
         dnf install -y "$DIR"/*.rpm
-        dnf install -y xorg-x11-server-Xvfb ;;
+        # (what every Fedora desktop has; Fedora 43's container lacks it, and
+        # GTK aborts without libGLESv2.so.2)
+        dnf install -y xorg-x11-server-Xvfb libglvnd-gles mesa-dri-drivers ;;
     *" suse "*|*" opensuse "*)
         # openSUSE's download server often times out; it recovers in minutes.
         for try in 1 2 3 4 5 6; do
