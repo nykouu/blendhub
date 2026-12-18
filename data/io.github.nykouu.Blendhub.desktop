@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Blendhub
+Comment=Download, launch and manage Blender
+Comment[de]=Blender herunterladen, starten und verwalten
+Comment[es]=Descarga, inicia y gestiona Blender
+Comment[fr]=Téléchargez, lancez et gérez Blender
+Comment[pt_BR]=Baixe, inicie e gerencie o Blender
+Keywords=Blender;3D;Launcher;Add-on;Extension;Bforartists;UPBGE;
+Keywords[de]=Blender;3D;Starter;Add-on;Erweiterung;Bforartists;UPBGE;
+Keywords[es]=Blender;3D;Lanzador;Complemento;Extensión;Bforartists;UPBGE;
+Keywords[fr]=Blender;3D;Lanceur;Module;Extension;Bforartists;UPBGE;
+Keywords[pt_BR]=Blender;3D;Lançador;Complemento;Extensão;Bforartists;UPBGE;
+Exec=blendhub %F
+Icon=io.github.nykouu.Blendhub
+Terminal=false
+Categories=Graphics;3DGraphics;
+MimeType=application/x-blender;
+StartupNotify=true
+DBusActivatable=false

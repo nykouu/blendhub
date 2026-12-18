@@ -1,0 +1,37 @@
+# Maintainer: nykouu
+pkgname=blendhub
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Download, launch and manage Blender, Bforartists and UPBGE, with add-ons for each instance'
+arch=('x86_64' 'aarch64')
+url='https://github.com/nykouu/blendhub'
+license=('GPL-3.0-or-later')
+depends=('gtk4' 'libadwaita' 'glibc' 'gcc-libs')
+makedepends=('cargo' 'gettext')
+optdepends=('gnome-keyring: keeps repository tokens in the system keyring')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+# Replace with the real value once the release tag exists: updpkgsums
+sha256sums=('SKIP')
+
+prepare() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  make CARGOFLAGS='--locked --frozen'
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo test --frozen --workspace
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  make install DESTDIR="$pkgdir" PREFIX=/usr CARGOFLAGS='--locked --frozen'
+}

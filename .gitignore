@@ -1,0 +1,6 @@
+/target
+/_to_delete
+/spikes/m1/results-latest.json
+__pycache__/
+/build-dir
+/.flatpak-builder

@@ -1,0 +1,42 @@
+{
+  "id": "io.github.nykouu.Blendhub",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "51",
+  "sdk": "org.gnome.Sdk",
+  "sdk-extensions": ["org.freedesktop.Sdk.Extension.rust-stable"],
+  "command": "blendhub",
+  "finish-args": [
+    "--share=network",
+    "--share=ipc",
+    "--socket=wayland",
+    "--socket=fallback-x11",
+    "--device=dri",
+    "--filesystem=home",
+    "--talk-name=org.freedesktop.Flatpak"
+  ],
+  "build-options": {
+    "append-path": "/usr/lib/sdk/rust-stable/bin",
+    "env": {
+      "CARGO_HOME": "/run/build/blendhub/cargo",
+      "CARGO_NET_OFFLINE": "true"
+    }
+  },
+  "cleanup": ["/share/metainfo/*.xml.gz"],
+  "modules": [
+    {
+      "name": "blendhub",
+      "buildsystem": "simple",
+      "build-commands": [
+        "make install PREFIX=/app CARGOFLAGS='--locked --offline'"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": "../..",
+          "skip": ["target", "_to_delete", "spikes", ".flatpak-builder", "build-dir"]
+        },
+        "cargo-sources.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+[
+ {
+  "version": "5.3.1",
+  "results": [
+   [
+    "Two instances on one build keep separate settings",
+    true,
+    "undo steps 77 and 32"
+   ],
+   [
+    "All user folders are inside the instance",
+    true,
+    ""
+   ],
+   [
+    "Install from a file works and enables the add-on",
+    true,
+    "exit 0, {'level': 1, 'code': '1.0.0'}"
+   ],
+   [
+    "The other instance does not get the add-on",
+    true,
+    ""
+   ],
+   [
+    "Add-on preferences survive an update",
+    true,
+    "{'level': 42, 'code': '1.1.0'}"
+   ],
+   [
+    "Rolling back to an older zip works and keeps preferences",
+    true,
+    "{'level': 42, 'code': '1.0.0'}"
+   ],
+   [
+    "A file can be installed into a store's own repository, offline",
+    true,
+    "exit 0/0, {'level': 42, 'code': '1.1.0'}"
+   ],
+   [
+    "Same add-on in two repositories counts as two, with separate preferences",
+    true,
+    "{'bl_ext.superhive.blendhub_demo': {'level': 42, 'code': '1.1.0'}, 'bl_ext.user_default.blendhub_demo': {'level': 1, 'code': '1.1.0'}}"
+   ],
+   [
+    "Legacy add-on update keeps preferences",
+    true,
+    "{'level': 42, 'code': '1.1.0'}"
+   ],
+   [
+    "Bundled Python dependencies are set up",
+    true,
+    "from wheel"
+   ],
+   [
+    "Exit code of a failed install (too new for this Blender)",
+    null,
+    "exit 0: Package was expected to be installed but not found: blendhub_demo"
+   ],
+   [
+    "Failed install leaves no add-on (too new for this Blender)",
+    true,
+    ""
+   ],
+   [
+    "Exit code of a failed install (damaged zip)",
+    null,
+    "exit 0: ERROR Error extracting archive: File is not a zip file"
+   ],
+   [
+    "Failed install leaves no add-on (damaged zip)",
+    true,
+    ""
+   ],
+   [
+    "Installing into a running instance is unsafe (add-on lost when it saves)",
+    true,
+    "before close {'level': 1, 'code': '1.0.0'}, after close None, files still on disk: True"
+   ],
+   [
+    "Saved Blender version can be read from a .blend file",
+    true,
+    "['5.3', '5.3']"
+   ],
+   [
+    "The build folder is never changed",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "version": "5.2.6 LTS",
+  "results": [
+   [
+    "Two instances on one build keep separate settings",
+    true,
+    "undo steps 77 and 32"
+   ],
+   [
+    "All user folders are inside the instance",
+    true,
+    ""
+   ],
+   [
+    "Install from a file works and enables the add-on",
+    true,
+    "exit 0, {'level': 1, 'code': '1.0.0'}"
+   ],
+   [
+    "The other instance does not get the add-on",
+    true,
+    ""
+   ],
+   [
+    "Add-on preferences survive an update",
+    true,
+    "{'level': 42, 'code': '1.1.0'}"
+   ],
+   [
+    "Rolling back to an older zip works and keeps preferences",
+    true,
+    "{'level': 42, 'code': '1.0.0'}"
+   ],
+   [
+    "A file can be installed into a store's own repository, offline",
+    true,
+    "exit 0/0, {'level': 42, 'code': '1.1.0'}"
+   ],
+   [
+    "Same add-on in two repositories counts as two, with separate preferences",
+    true,
+    "{'bl_ext.superhive.blendhub_demo': {'level': 42, 'code': '1.1.0'}, 'bl_ext.user_default.blendhub_demo': {'level': 1, 'code': '1.1.0'}}"
+   ],
+   [
+    "Legacy add-on update keeps preferences",
+    true,
+    "{'level': 42, 'code': '1.1.0'}"
+   ],
+   [
+    "Bundled Python dependencies are set up",
+    true,
+    "from wheel"
+   ],
+   [
+    "Exit code of a failed install (too new for this Blender)",
+    null,
+    "exit 0: Info: Preferences saved"
+   ],
+   [
+    "Failed install leaves no add-on (too new for this Blender)",
+    true,
+    ""
+   ],
+   [
+    "Exit code of a failed install (damaged zip)",
+    null,
+    "exit 0: Info: Preferences saved"
+   ],
+   [
+    "Failed install leaves no add-on (damaged zip)",
+    true,
+    ""
+   ],
+   [
+    "Installing into a running instance is unsafe (add-on lost when it saves)",
+    true,
+    "before close {'level': 1, 'code': '1.0.0'}, after close None, files still on disk: True"
+   ],
+   [
+    "Saved Blender version can be read from a .blend file",
+    true,
+    "['5.2', '5.2']"
+   ],
+   [
+    "The build folder is never changed",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "version": "4.5.18 LTS",
+  "results": [
+   [
+    "Two instances on one build keep separate settings",
+    true,
+    "undo steps 77 and 32"
+   ],
+   [
+    "All user folders are inside the instance",
+    true,
+    ""
+   ],
+   [
+    "Install from a file works and enables the add-on",
+    true,
+    "exit 0, {'level': 1, 'code': '1.0.0'}"
+   ],
+   [
+    "The other instance does not get the add-on",
+    true,
+    ""
+   ],
+   [
+    "Add-on preferences survive an update",
+    true,
+    "{'level': 42, 'code': '1.1.0'}"
+   ],
+   [
+    "Rolling back to an older zip works and keeps preferences",
+    true,
+    "{'level': 42, 'code': '1.0.0'}"
+   ],
+   [
+    "A file can be installed into a store's own repository, offline",
+    true,
+    "exit 0/0, {'level': 42, 'code': '1.1.0'}"
+   ],
+   [
+    "Same add-on in two repositories counts as two, with separate preferences",
+    true,
+    "{'bl_ext.superhive.blendhub_demo': {'level': 42, 'code': '1.1.0'}, 'bl_ext.user_default.blendhub_demo': {'level': 1, 'code': '1.1.0'}}"
+   ],
+   [
+    "Legacy add-on update keeps preferences",
+    true,
+    "{'level': 42, 'code': '1.1.0'}"
+   ],
+   [
+    "Bundled Python dependencies are set up",
+    true,
+    "from wheel"
+   ],
+   [
+    "Exit code of a failed install (too new for this Blender)",
+    null,
+    "exit 0: Info: Preferences saved"
+   ],
+   [
+    "Failed install leaves no add-on (too new for this Blender)",
+    true,
+    ""
+   ],
+   [
+    "Exit code of a failed install (damaged zip)",
+    null,
+    "exit 0: Info: Preferences saved"
+   ],
+   [
+    "Failed install leaves no add-on (damaged zip)",
+    true,
+    ""
+   ],
+   [
+    "Installing into a running instance is unsafe (add-on lost when it saves)",
+    true,
+    "before close {'level': 1, 'code': '1.0.0'}, after close None, files still on disk: True"
+   ],
+   [
+    "Saved Blender version can be read from a .blend file",
+    true,
+    "['4.5', '4.5']"
+   ],
+   [
+    "The build folder is never changed",
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "move": [
+   "5.3.1",
+   "5.2.6 LTS"
+  ],
+  "kept": true,
+  "detail": "undo steps 77, add-on {'level': 42, 'code': '1.0.0'}"
+ },
+ {
+  "move": [
+   "5.3.1",
+   "4.5.18 LTS"
+  ],
+  "kept": true,
+  "detail": "undo steps 77, add-on {'level': 42, 'code': '1.0.0'}"
+ },
+ {
+  "move": [
+   "5.2.6 LTS",
+   "5.3.1"
+  ],
+  "kept": true,
+  "detail": "undo steps 77, add-on {'level': 42, 'code': '1.0.0'}"
+ },
+ {
+  "move": [
+   "5.2.6 LTS",
+   "4.5.18 LTS"
+  ],
+  "kept": true,
+  "detail": "undo steps 77, add-on {'level': 42, 'code': '1.0.0'}"
+ },
+ {
+  "move": [
+   "4.5.18 LTS",
+   "5.3.1"
+  ],
+  "kept": true,
+  "detail": "undo steps 77, add-on {'level': 42, 'code': '1.0.0'}"
+ },
+ {
+  "move": [
+   "4.5.18 LTS",
+   "5.2.6 LTS"
+  ],
+  "kept": true,
+  "detail": "undo steps 77, add-on {'level': 42, 'code': '1.0.0'}"
+ }
+]

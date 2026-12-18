@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.nykouu.Blendhub</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Blendhub</name>
+  <summary>Download, launch and manage Blender</summary>
+  <summary xml:lang="de">Blender herunterladen, starten und verwalten</summary>
+  <summary xml:lang="es">Descarga, inicia y gestiona Blender</summary>
+  <summary xml:lang="fr">Téléchargez, lancez et gérez Blender</summary>
+  <summary xml:lang="pt-BR">Baixe, inicie e gerencie o Blender</summary>
+  <developer id="io.github.nykouu">
+    <name>nykouu</name>
+  </developer>
+  <description>
+    <p>Blendhub keeps several versions of Blender side by side. Each instance has its own settings and add-ons, so a change in one never breaks another.</p>
+    <ul>
+      <li>Download stable, LTS, daily and experimental builds from blender.org, and Bforartists and UPBGE</li>
+      <li>Make instances with private or shared settings, and open .blend files with the version that suits them</li>
+      <li>Keep add-ons, themes and asset libraries in one library, from Blender Extensions, Superhive, other repositories, GitHub, shops such as Gumroad, and local files</li>
+      <li>Update, pin and roll back add-ons for each instance</li>
+    </ul>
+    <p>Blendhub is not affiliated with the Blender Foundation.</p>
+  </description>
+  <launchable type="desktop-id">io.github.nykouu.Blendhub.desktop</launchable>
+  <url type="homepage">https://github.com/nykouu/blendhub</url>
+  <url type="bugtracker">https://github.com/nykouu/blendhub/issues</url>
+  <url type="vcs-browser">https://github.com/nykouu/blendhub</url>
+  <url type="translate">https://github.com/nykouu/blendhub/tree/main/po</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Instances, each with its own settings</caption>
+      <image>https://raw.githubusercontent.com/nykouu/blendhub/main/data/screenshots/instances.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Add-ons from several sources in one library</caption>
+      <image>https://raw.githubusercontent.com/nykouu/blendhub/main/data/screenshots/resources.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Builds from blender.org, Bforartists and UPBGE</caption>
+      <image>https://raw.githubusercontent.com/nykouu/blendhub/main/data/screenshots/builds.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <provides>
+    <binary>blendhub</binary>
+    <mediatype>application/x-blender</mediatype>
+  </provides>
+  <translation type="gettext">blendhub</translation>
+  <branding>
+    <color type="primary" scheme_preference="light">#a9c7ef</color>
+    <color type="primary" scheme_preference="dark">#1c4d8a</color>
+  </branding>
+  <releases>
+    <release version="0.1.0" date="2026-12-18">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>
