@@ -35,6 +35,14 @@ The texts are in `po/`. `make pot` reads them from the sources into `po/blendhub
 `msgmerge -U po/LANG.po po/blendhub.pot` updates a language, and a new language needs its code in
 `po/LINGUAS`. The current translations were not checked by native speakers yet.
 
+## Where builds come from
+
+Releases and LTS releases come from download.blender.org. When it refuses programs (it answers with a
+browser check at times) or cannot be reached, Blendhub reads the same folders from Blender's official
+mirrors: ftp.nluug.nl, mirrors.ocf.berkeley.edu and mirror.clarkson.edu. A build from a mirror is checked
+against the checksum list of blender.org or another mirror, never against the list of the mirror it came
+from. Daily and experimental builds come from builder.blender.org.
+
 ## Forks
 
 The Builds page's Forks tab offers the newest releases of Bforartists and UPBGE from their GitHub pages,

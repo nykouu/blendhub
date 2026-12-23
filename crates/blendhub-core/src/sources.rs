@@ -1,4 +1,5 @@
-//! Where builds come from: the release folders and the daily build server of blender.org.
+//! Where builds come from: the release folders of blender.org or its official mirrors, and the daily
+//! build server of blender.org.
 
 use crate::{Channel, Checksum, Error, Fork, RemoteBuild, Result, Version, fetch};
 use regex::Regex;
@@ -12,6 +13,13 @@ use std::{
 };
 
 const RELEASES: &str = "https://download.blender.org/release/";
+/// Official mirrors of download.blender.org, asked in this order when it refuses programs (it sends
+/// a browser check at times) or cannot be reached. They hold the same files and checksum lists.
+const MIRRORS: [&str; 3] = [
+    "https://ftp.nluug.nl/pub/graphics/blender/release/",
+    "https://mirrors.ocf.berkeley.edu/blender/release/",
+    "https://mirror.clarkson.edu/blender/release/",
+];
 const BUILDER: &str = "https://builder.blender.org/download/";
 const GITHUB: &str = "https://api.github.com/";
 const EXTENSIONS: &str = "https://extensions.blender.org/";
@@ -22,7 +30,8 @@ const PARALLEL: usize = 4;
 
 #[derive(Debug, Clone)]
 pub struct Sources {
-    releases: String,
+    /// blender.org first, then its mirrors.
+    releases: Vec<String>,
     builder: String,
     pub(crate) extensions: String,
     pub(crate) github: String,
@@ -45,6 +54,9 @@ impl Sources {
     pub fn new(cache: Option<PathBuf>) -> Self {
         let or = |name: &str, default: &str| env::var(name).unwrap_or_else(|_| default.into());
         let mut s = Self::at(&or("BLENDHUB_RELEASES", RELEASES), &or("BLENDHUB_BUILDER", BUILDER), cache);
+        if env::var_os("BLENDHUB_RELEASES").is_none() {
+            s.releases.extend(MIRRORS.iter().map(|m| (*m).to_owned()));
+        }
         s.set_extensions(&or("BLENDHUB_EXTENSIONS", EXTENSIONS));
         s.set_github(&or("BLENDHUB_GITHUB", GITHUB));
         s
@@ -53,7 +65,7 @@ impl Sources {
     pub fn at(releases: &str, builder: &str, cache: Option<PathBuf>) -> Self {
         let slash = |s: &str| format!("{}/", s.trim_end_matches('/'));
         Self {
-            releases: slash(releases),
+            releases: vec![slash(releases)],
             builder: slash(builder),
             extensions: EXTENSIONS.into(),
             github: GITHUB.into(),
@@ -72,13 +84,57 @@ impl Sources {
         self.extensions = format!("{}/", url.trim_end_matches('/'));
     }
 
+    /// Adds a mirror of the release folders, asked after the others.
+    pub fn add_release_mirror(&mut self, url: &str) {
+        self.releases.push(format!("{}/", url.trim_end_matches('/')));
+    }
+
+    /// The same file on every release server, `url`'s own first. Empty for other addresses.
+    pub(crate) fn release_copies(&self, url: &str) -> Vec<String> {
+        let Some((own, path)) = self.releases.iter().find_map(|b| Some((b, url.strip_prefix(b.as_str())?))) else {
+            return Vec::new();
+        };
+        let mut all = vec![url.to_owned()];
+        all.extend(self.releases.iter().filter(|b| *b != own).map(|b| format!("{b}{path}")));
+        all
+    }
+
+    /// Where to read the checksum of `file` from: the list at `listed`, on blender.org if it is
+    /// there, else on another mirror than the file's own, so that one changed mirror cannot vouch for
+    /// itself.
+    pub(crate) fn checksum_copies(&self, listed: &str, file: &str) -> Vec<String> {
+        let copies = self.release_copies(listed);
+        if copies.is_empty() {
+            return vec![listed.to_owned()];
+        }
+        let official = &self.releases[0];
+        let own = self.releases.iter().find(|b| file.starts_with(b.as_str()));
+        copies.into_iter().filter(|c| own == Some(official) || own.is_none_or(|o| !c.starts_with(o.as_str()))).collect()
+    }
+
     /// The newest release of every series, newest first. LTS series are marked as such.
     pub fn releases(&self) -> Result<Vec<RemoteBuild>> {
-        let index = fetch::text(&self.agent, &self.releases)?;
-        let mut series = parse_index(&index);
-        if series.is_empty() {
-            return Err(Error::Format("no release folders".into()));
+        // The first server that gives its list is asked for everything else too.
+        let mut first_error = None;
+        let mut found = None;
+        for base in &self.releases {
+            match fetch::text(&self.agent, base) {
+                Ok(index) if !parse_index(&index).is_empty() => {
+                    found = Some((base, index));
+                    break;
+                }
+                Ok(_) => {
+                    first_error.get_or_insert(Error::Format("no release folders".into()));
+                }
+                Err(e) => {
+                    first_error.get_or_insert(e);
+                }
+            }
         }
+        let Some((base, index)) = found else {
+            return Err(first_error.unwrap_or(Error::Format("no release folders".into())));
+        };
+        let mut series = parse_index(&index);
         series.retain(|(n, _), _| *n >= OLDEST);
 
         let cache_file = self.cache.as_ref().map(|c| c.join("releases.json"));
@@ -98,7 +154,7 @@ impl Sources {
                         let Some(((_, name), stamp)) = todo.lock().unwrap().next() else { return };
                         let folder = match old.get(&name) {
                             Some(f) if !stamp.is_empty() && f.stamp == stamp => Ok(Some(f.clone())),
-                            _ => fetch::text(&self.agent, &format!("{}{name}/", self.releases))
+                            _ => fetch::text(&self.agent, &format!("{base}{name}/"))
                                 .map(|html| newest_in_folder(&html, &stamp)),
                         };
                         match folder {
@@ -126,8 +182,8 @@ impl Sources {
                 cycle: String::new(),
                 branch: String::new(),
                 hash: None,
-                url: format!("{}{name}/{}", self.releases, f.file),
-                checksum: Checksum::ListedAt(format!("{}{name}/blender-{}.sha256", self.releases, f.version)),
+                url: format!("{base}{name}/{}", f.file),
+                checksum: Checksum::ListedAt(format!("{base}{name}/blender-{}.sha256", f.version)),
                 size: f.size,
                 date: f.date,
                 fork: Fork::Blender,
@@ -171,14 +227,50 @@ fn arch() -> (&'static str, &'static str) {
 
 type Series = ((u32, u32), String);
 
+/// A server's line for one link: what follows the link up to the end of the line, without markup.
+/// download.blender.org writes "08-Dec-2026 10:11  405880728"; some mirrors write a table with
+/// "387.1 MiB" and "2026-Dec-08 10:06".
+fn after_link(rest: &str) -> String {
+    static TAG: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"<[^>]*>").unwrap());
+    TAG.replace_all(rest, " ").into_owned()
+}
+
+/// The date and time in a line, as written there.
+fn stamp_in(text: &str) -> Option<(&str, &str)> {
+    static DATE: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"\b(\d{1,4}-[A-Z][a-z]{2}-\d{1,4})\s+(\d{1,2}:\d{2})").unwrap());
+    let c = DATE.captures(text)?;
+    Some((c.get(1)?.as_str(), c.get(2)?.as_str()))
+}
+
+/// A size in bytes, or with a unit as in "387.1 MiB", before or after the date.
+fn size_in(text: &str) -> Option<u64> {
+    static SIZE: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(?:^|\s)(\d+(?:\.\d+)?)\s*(B|[KMG]i?B?|bytes)?(?:\s|$)").unwrap());
+    let rest = match stamp_in(text) {
+        Some((date, time)) => text.replacen(date, " ", 1).replacen(time, " ", 1),
+        None => text.to_owned(),
+    };
+    let c = SIZE.captures_iter(&rest).last()?;
+    let n: f64 = c[1].parse().ok()?;
+    let unit = match c.get(2).map(|u| u.as_str().chars().next().unwrap_or('B')) {
+        Some('K') => 1024.0,
+        Some('M') => 1024.0 * 1024.0,
+        Some('G') => 1024.0 * 1024.0 * 1024.0,
+        _ => 1.0,
+    };
+    Some((n * unit) as u64)
+}
+
 /// Release folders by series, each with the date text the server shows beside it.
 fn parse_index(html: &str) -> BTreeMap<Series, String> {
     static LINK: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r#"href="(?:[^"]*/)?(Blender(\d+)\.(\d+))/?"[^>]*>[^<]*</a>([^<\n]*)"#).unwrap());
+        LazyLock::new(|| Regex::new(r#"href="(?:[^"]*/)?(Blender(\d+)\.(\d+))/?"[^>]*>[^<]*</a>([^\n]*)"#).unwrap());
     LINK.captures_iter(html)
         .filter_map(|c| {
             let number = (c[2].parse().ok()?, c[3].parse().ok()?);
-            let stamp = c[4].split_whitespace().take(2).collect::<Vec<_>>().join(" ");
+            let rest = after_link(&c[4]);
+            let stamp = stamp_in(&rest).map(|(d, t)| format!("{d} {t}")).unwrap_or_default();
             Some(((number, c[1].to_owned()), stamp))
         })
         .collect()
@@ -186,33 +278,31 @@ fn parse_index(html: &str) -> BTreeMap<Series, String> {
 
 fn newest_in_folder(html: &str, stamp: &str) -> Option<Folder> {
     static LINK: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(r#"href="(?:[^"]*/)?(blender-(\d+\.\d+\.\d+)-linux-([a-z0-9]+)\.tar\.xz)"[^>]*>[^<]*</a>([^<\n]*)"#)
+        Regex::new(r#"href="(?:[^"]*/)?(blender-(\d+\.\d+\.\d+)-linux-([a-z0-9]+)\.tar\.xz)"[^>]*>[^<]*</a>([^\n]*)"#)
             .unwrap()
     });
     LINK.captures_iter(html)
         .filter(|c| &c[3] == arch().0)
         .filter_map(|c| {
-            let mut info = c[4].split_whitespace();
-            let date = info.next().and_then(parse_date);
+            let rest = after_link(&c[4]);
             Some(Folder {
                 stamp: stamp.to_owned(),
                 file: c[1].to_owned(),
                 version: c[2].parse().ok()?,
-                size: info.nth(1).and_then(|s| s.parse().ok()),
-                date,
+                size: size_in(&rest),
+                date: stamp_in(&rest).and_then(|(d, _)| parse_date(d)),
             })
         })
         .max_by_key(|f| f.version)
 }
 
-/// "08-Dec-2026" as Unix time.
+/// "08-Dec-2026" or "2026-Dec-08" as Unix time.
 fn parse_date(s: &str) -> Option<i64> {
     const MONTHS: [&str; 12] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     let mut p = s.split('-');
-    let day: i64 = p.next()?.parse().ok()?;
-    let name = p.next()?;
+    let (first, name, last): (i64, &str, i64) = (p.next()?.parse().ok()?, p.next()?, p.next()?.parse().ok()?);
+    let (day, year) = if first > 31 { (last, first) } else { (first, last) };
     let month = MONTHS.iter().position(|m| *m == name)? as i64 + 1;
-    let year: i64 = p.next()?.parse().ok()?;
     // Days since 1970-01-01, counting years from March so that leap days come last.
     let y = if month <= 2 { year - 1 } else { year };
     let of_year = (153 * ((month + 9) % 12) + 2) / 5 + day - 1;
@@ -289,6 +379,53 @@ mod tests {
         let found: Vec<_> = parse_index(html).into_iter().collect();
         assert_eq!(found.len(), 2);
         assert_eq!(found[1], (((5, 3), "Blender5.3".into()), "08-Dec-2026 10:11".into()));
+    }
+
+    #[test]
+    fn mirror_pages() {
+        // ftp.nluug.nl and mirrors.ocf.berkeley.edu, December 2026
+        let index = r#"<tr><td class="link"><a href="Blender5.2/" title="Blender5.2">Blender5.2/</a></td><td class="size">-</td><td class="date">2026-Dec-15 08:50</td></tr>
+<tr><td class="link"><a href="Blender5.3/" title="Blender5.3">Blender5.3/</a></td><td class="size">-</td><td class="date">2026-Dec-08 10:11</td></tr>"#;
+        let found = parse_index(index);
+        assert_eq!(found.get(&((5, 3), "Blender5.3".into())).map(String::as_str), Some("2026-Dec-08 10:11"));
+        let folder = r#"<tr><td class="link"><a href="blender-5.3.0-linux-x64.tar.xz" title="blender-5.3.0-linux-x64.tar.xz">blender-5.3.0-linux-x64.tar.xz</a></td><td class="size">388.1 MiB</td><td class="date">2026-Nov-10 09:00</td></tr>
+<tr><td class="link"><a href="blender-5.3.1-linux-x64.tar.xz" title="blender-5.3.1-linux-x64.tar.xz">blender-5.3.1-linux-x64.tar.xz</a></td><td class="size">387.1 MiB</td><td class="date">2026-Dec-08 10:06</td></tr>
+<tr><td class="link"><a href="blender-5.3.1.sha256" title="blender-5.3.1.sha256">blender-5.3.1.sha256</a></td><td class="size">580 B</td><td class="date">2026-Dec-08 10:06</td></tr>"#;
+        let f = newest_in_folder(folder, "s").unwrap();
+        assert_eq!((f.file.as_str(), f.version), ("blender-5.3.1-linux-x64.tar.xz", Version::new(5, 3, 1)));
+        assert_eq!(f.size, Some((387.1 * 1024.0 * 1024.0) as u64));
+        assert_eq!(f.date, parse_date("08-Dec-2026"));
+        // mirror.clarkson.edu writes it as download.blender.org does
+        let plain = "<a href=\"blender-5.3.1-linux-x64.tar.xz\">blender-5.3.1-linux-x64.tar.xz</a>                     08-Dec-2026 10:06           405880728\n";
+        assert_eq!(newest_in_folder(plain, "s").unwrap().size, Some(405_880_728));
+        assert_eq!(parse_date("2026-Dec-08"), parse_date("08-Dec-2026"));
+    }
+
+    #[test]
+    fn copies_and_checksums() {
+        let mut s = Sources::at("https://official/release/", "https://builder/", None);
+        s.add_release_mirror("https://one/blender/release");
+        s.add_release_mirror("https://two/release/");
+        let file = "https://one/blender/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz";
+        assert_eq!(
+            s.release_copies(file),
+            [
+                file,
+                "https://official/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz",
+                "https://two/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz"
+            ]
+        );
+        assert!(s.release_copies("https://elsewhere/x.tar.xz").is_empty());
+        // A mirror's file is checked against the lists of the others, never its own.
+        let listed = "https://official/release/Blender5.3/blender-5.3.1.sha256";
+        assert_eq!(
+            s.checksum_copies(listed, file),
+            [listed.to_owned(), "https://two/release/Blender5.3/blender-5.3.1.sha256".to_owned()]
+        );
+        // blender.org's file is checked against blender.org's list first.
+        let theirs = "https://official/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz";
+        assert_eq!(s.checksum_copies(listed, theirs).len(), 3);
+        assert_eq!(s.checksum_copies(listed, theirs)[0], listed);
     }
 
     #[test]

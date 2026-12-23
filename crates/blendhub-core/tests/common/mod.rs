@@ -23,6 +23,8 @@ pub struct State {
     pub log: Vec<String>,
     /// Paths starting with the first need the second as token.
     pub token: Option<(String, String)>,
+    /// Paths starting with this get a browser check, as Cloudflare sends it.
+    pub blocked: Option<String>,
 }
 
 pub struct Server {
@@ -47,6 +49,11 @@ impl Server {
 
     pub fn put(&self, path: &str, data: impl Into<Vec<u8>>) {
         self.state.lock().unwrap().files.insert(path.into(), data.into());
+    }
+
+    /// Answers everything under `prefix` with a browser check.
+    pub fn block(&self, prefix: &str) {
+        self.state.lock().unwrap().blocked = Some(prefix.into());
     }
 
     pub fn requests(&self, part: &str) -> Vec<String> {
@@ -79,6 +86,17 @@ fn answer(mut stream: TcpStream, state: Arc<Mutex<State>>) -> Option<()> {
         s.log.push(format!("{path} from {from}{with}"));
         let refused = s.token.as_ref().is_some_and(|(p, t)| path.starts_with(p.as_str()) && auth.as_ref() != Some(t));
         let data = if refused { None } else { s.files.get(&path).cloned() };
+        if s.blocked.as_ref().is_some_and(|p| path.starts_with(p.as_str())) {
+            drop(s);
+            let page =
+                "<html><title>Just a moment...</title><script src=\"/cdn-cgi/challenge-platform/x\"></script></html>";
+            return write!(
+                stream,
+                "HTTP/1.1 403 Forbidden\r\ncf-mitigated: challenge\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{page}",
+                page.len()
+            )
+            .ok();
+        }
         if refused {
             drop(s);
             return stream.write_all(b"HTTP/1.1 401 No\r\nContent-Length: 0\r\nConnection: close\r\n\r\n").ok();

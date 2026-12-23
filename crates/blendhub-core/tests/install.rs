@@ -206,6 +206,69 @@ fn browser_check_is_recognised() {
     assert!(matches!(sources(&server, None).releases(), Err(Error::Blocked)));
 }
 
+/// A mirror's copy of the release folders, written as ftp.nluug.nl writes them.
+fn mirror(server: &Server, base: &str, version: &str, data: &[u8], sum: &str) {
+    let series = version.rsplit_once('.').unwrap().0;
+    let file = format!("blender-{version}-linux-x64.tar.xz");
+    let row = |name: &str, size: &str| {
+        format!(
+            r#"<tr><td class="link"><a href="{name}" title="{name}">{name}</a></td><td class="size">{size}</td><td class="date">2026-Dec-08 10:06</td></tr>"#
+        )
+    };
+    server.put(&format!("{base}/"), row(&format!("Blender{series}/"), "-"));
+    server.put(
+        &format!("{base}/Blender{series}/"),
+        [row(&file, "1.2 KiB"), row(&format!("blender-{version}.sha256"), "90 B")].join("\n"),
+    );
+    server.put(&format!("{base}/Blender{series}/{file}"), data);
+    server.put(&format!("{base}/Blender{series}/blender-{version}.sha256"), format!("{sum}  {file}\n"));
+}
+
+#[test]
+fn blocked_blender_org_falls_back_to_mirrors() {
+    let (server, dir) = (Server::new(), tempfile::tempdir().unwrap());
+    let library = Library::new(dir.path().join("lib"));
+    let data = archive("5.3.1", true);
+    release(&server, "5.3.1", &data, &sha(&data));
+    server.block("/release/");
+    mirror(&server, "/one", "5.3.1", &data, &sha(&data));
+    mirror(&server, "/two", "5.3.1", &data, &sha(&data));
+    let mut sources = sources(&server, None);
+    sources.add_release_mirror(&format!("{}/one", server.url));
+    sources.add_release_mirror(&format!("{}/two", server.url));
+
+    let list = sources.releases().unwrap();
+    assert_eq!((list.len(), list[0].version), (1, Version::new(5, 3, 1)));
+    assert!(list[0].url.contains("/one/"), "{}", list[0].url);
+    assert_eq!(list[0].size, Some(1228));
+    let b = install(&sources, &library, &list[0], &Cancel::default(), &|_| {}).unwrap();
+    assert!(b.verified);
+    // The file from the first mirror, its checksum from the second: blender.org refused both.
+    assert_eq!(server.requests("/one/Blender5.3/blender-5.3.1-linux-x64.tar.xz").len(), 1);
+    assert_eq!(server.requests("/two/Blender5.3/blender-5.3.1.sha256").len(), 1);
+    assert!(server.requests("/one/Blender5.3/blender-5.3.1.sha256").is_empty());
+
+    // A mirror whose checksum list disagrees with the file is not believed.
+    let (server, dir) = (Server::new(), tempfile::tempdir().unwrap());
+    let library = Library::new(dir.path().join("lib"));
+    server.block("/release/");
+    let changed = archive("5.3.1", false);
+    mirror(&server, "/one", "5.3.1", &changed, &sha(&changed));
+    mirror(&server, "/two", "5.3.1", &data, &sha(&data));
+    let mut sources = self::sources(&server, None);
+    sources.add_release_mirror(&format!("{}/one", server.url));
+    sources.add_release_mirror(&format!("{}/two", server.url));
+    let list = sources.releases().unwrap();
+    assert!(matches!(install(&sources, &library, &list[0], &Cancel::default(), &|_| {}), Err(Error::Checksum)));
+
+    // Every server refusing still says why.
+    let server = Server::new();
+    server.block("/");
+    let mut sources = self::sources(&server, None);
+    sources.add_release_mirror(&format!("{}/one", server.url));
+    assert!(matches!(sources.releases(), Err(Error::Blocked)));
+}
+
 #[test]
 fn existing_blender_is_added_without_moving_it() {
     let dir = tempfile::tempdir().unwrap();

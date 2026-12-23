@@ -53,15 +53,11 @@ pub fn install(
     if name.is_empty() || name.starts_with('.') {
         return Err(Error::Format(build.url.clone()));
     }
-    let sum = match &build.checksum {
-        Checksum::Sha256(s) => Some(s.clone()),
-        Checksum::Unknown => None,
-        Checksum::ListedAt(url) => match fetch::text(&sources.agent, url) {
-            Ok(list) => Some(find_sum(&list, name).ok_or_else(|| Error::Format("no checksum for file".into()))?),
-            Err(Error::Server(404)) => None,
-            Err(e) => return Err(e),
-        },
-    };
+    // blender.org's own copy first, then its mirrors, when it refuses or cannot be reached.
+    let mut copies = sources.release_copies(&build.url);
+    if copies.is_empty() {
+        copies.push(build.url.clone());
+    }
 
     let archive = library.downloads().join(format!("{name}.part"));
     if let Some(size) = build.size {
@@ -73,9 +69,29 @@ pub fn install(
         }
     }
 
-    fetch::file(&sources.agent, None, &build.url, &archive, cancel, &|done, total| {
-        progress(Progress::Downloading { done, total: total.or(build.size) });
-    })?;
+    let mut used = None;
+    let mut first_error = None;
+    for url in &copies {
+        match fetch::file(&sources.agent, None, url, &archive, cancel, &|done, total| {
+            progress(Progress::Downloading { done, total: total.or(build.size) });
+        }) {
+            Ok(()) => {
+                used = Some(url.clone());
+                break;
+            }
+            Err(e @ (Error::Network(_) | Error::Server(_) | Error::Blocked)) => {
+                first_error.get_or_insert(e);
+            }
+            Err(e) => return Err(e),
+        }
+    }
+    let Some(used) = used else { return Err(first_error.unwrap_or(Error::Blocked)) };
+
+    let sum = match &build.checksum {
+        Checksum::Sha256(s) => Some(s.clone()),
+        Checksum::Unknown => None,
+        Checksum::ListedAt(listed) => listed_sum(sources, listed, &used, name)?,
+    };
 
     if let Some(sum) = &sum {
         let mut file = Watched::open(&archive, cancel, |s| progress(Progress::Verifying(s)))?;
@@ -132,6 +148,29 @@ pub fn install(
 }
 
 /// Finds a file's value in text like `<64 hex digits>  blender-5.3.1-linux-x64.tar.xz`.
+/// The checksum from a list on blender.org or a mirror that did not give the file. `None` when the
+/// list does not exist there (older releases have none).
+fn listed_sum(sources: &Sources, listed: &str, file: &str, name: &str) -> Result<Option<String>> {
+    let mut missing = false;
+    let mut first_error = None;
+    for url in sources.checksum_copies(listed, file) {
+        match fetch::text(&sources.agent, &url) {
+            Ok(list) => {
+                return find_sum(&list, name).map(Some).ok_or_else(|| Error::Format("no checksum for file".into()));
+            }
+            Err(Error::Server(404)) => missing = true,
+            Err(e) => {
+                first_error.get_or_insert(e);
+            }
+        }
+    }
+    match first_error {
+        // One server that has no list and none that failed: there is none.
+        None if missing => Ok(None),
+        e => Err(e.unwrap_or(Error::Blocked)),
+    }
+}
+
 fn find_sum(list: &str, name: &str) -> Option<String> {
     list.lines().find_map(|line| {
         let mut words = line.split_whitespace();
