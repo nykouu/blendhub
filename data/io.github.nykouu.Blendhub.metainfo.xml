@@ -59,6 +59,11 @@
     <color type="primary" scheme_preference="dark">#1c4d8a</color>
   </branding>
   <releases>
+    <release version="0.1.2" date="2026-12-23">
+      <description>
+        <p>Launching from the Flatpak opens Blender on the desktop's display, and Stable and LTS builds come from Blender's mirrors when blender.org sends a browser check</p>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-12-17">
       <description>
         <p>Packages for Arch, Debian and Ubuntu, Fedora, openSUSE, Flatpak and AppImage, and a --version option</p>

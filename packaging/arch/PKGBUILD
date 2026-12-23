@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Maintainer: nykouu <nykouu@users.noreply.github.com>
 pkgname=blendhub
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="Download, launch and manage Blender, Bforartists and UPBGE, with add-ons for each instance"
 arch=('x86_64' 'aarch64')
