@@ -179,7 +179,7 @@ impl InstancesPage {
         let top = gtk::Button::builder()
             .child(&inside)
             .tooltip_text(tr("Details"))
-            .css_classes(["flat", "instance-top", color_class(i.color)])
+            .css_classes(["flat", "instance-top", &color_class(i.color)])
             .build();
         if let Some(class) = crate::style::banner_class(i) {
             top.add_css_class(&class);

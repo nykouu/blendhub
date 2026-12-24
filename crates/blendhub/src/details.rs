@@ -6,7 +6,7 @@ use crate::{
     resource,
     state::State,
     style::banner_class,
-    widgets::{color_buttons, color_class, kind_icon, open_folder, replace_content},
+    widgets::{color_class, color_row, kind_icon, open_folder, replace_content},
 };
 use adw::prelude::*;
 use blendhub_core::{Entry, Fork, InstalledBuild, Instance, Settings};
@@ -158,7 +158,7 @@ fn content(
     let banner = gtk::Box::builder()
         .orientation(gtk::Orientation::Vertical)
         .spacing(18)
-        .css_classes(["instance-banner", color_class(i.color)])
+        .css_classes(["instance-banner", &color_class(i.color)])
         .build();
     if let Some(class) = banner_class(i) {
         banner.add_css_class(&class);
@@ -209,10 +209,8 @@ fn content(
         }
     });
     looks.add(&name);
-    let color = adw::ActionRow::builder().title(tr("Color")).build();
     let (s, id) = (state.clone(), i.id.clone());
-    color.add_suffix(&color_buttons(i.color, move |c| save(&s, &id, |i| i.color = c)));
-    looks.add(&color);
+    looks.add(&color_row(i.color, move |c| save(&s, &id, |i| i.color = c)));
     looks.add(&banner_row(state, i));
 
     let blender = adw::PreferencesGroup::builder().title(tr("Blender")).build();

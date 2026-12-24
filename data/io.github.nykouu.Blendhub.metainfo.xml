@@ -63,6 +63,7 @@
       <description>
         <p>Stable releases go back to Blender 2.40, with older builds marked as possibly not starting on current systems</p>
         <p>An instance can show a picture of your choice as its banner, chosen on its details page</p>
+        <p>Six more instance colors, and a custom color of your choice</p>
       </description>
     </release>
     <release version="0.1.2" date="2026-12-23">

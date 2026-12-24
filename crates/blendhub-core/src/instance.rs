@@ -10,7 +10,7 @@ use serde::{Deserialize, Serialize};
 use std::{
     cmp::Reverse,
     collections::BTreeSet,
-    env, fs, io,
+    env, fmt, fs, io,
     os::unix::ffi::OsStrExt,
     path::{Path, PathBuf},
     process::Command,
@@ -22,30 +22,132 @@ const MARK: &str = "BLENDHUB_INSTANCE";
 /// `BLENDER_USER_RESOURCES` was tested from this version on.
 const ONE_FOLDER: Version = Version::new(4, 2, 0);
 
+/// The color that marks an instance: one of a set chosen to carry white text, or any other.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Color {
     #[default]
     Blue,
+    Indigo,
     Purple,
-    Orange,
+    Pink,
     Red,
+    Orange,
+    Yellow,
+    Green,
+    Teal,
     Brown,
     Gray,
+    Charcoal,
+    /// Saved as `{"custom": "#rrggbb"}`.
+    Custom(Rgb),
+}
+
+/// A color as red, green and blue, written `#rrggbb`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct Rgb(pub [u8; 3]);
+
+impl fmt::Display for Rgb {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let [r, g, b] = self.0;
+        write!(f, "#{r:02x}{g:02x}{b:02x}")
+    }
+}
+
+impl std::str::FromStr for Rgb {
+    type Err = ();
+    fn from_str(s: &str) -> std::result::Result<Self, ()> {
+        let hex = s.strip_prefix('#').filter(|h| h.len() == 6 && h.is_ascii()).ok_or(())?;
+        let part = |i: usize| u8::from_str_radix(&hex[i..i + 2], 16).map_err(|_| ());
+        Ok(Self([part(0)?, part(2)?, part(4)?]))
+    }
+}
+
+impl Serialize for Rgb {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> std::result::Result<S::Ok, S::Error> {
+        s.collect_str(self)
+    }
+}
+
+impl<'de> Deserialize<'de> for Rgb {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
+        let text = String::deserialize(d)?;
+        text.parse().map_err(|_| serde::de::Error::custom(format!("not a #rrggbb color: {text}")))
+    }
 }
 
 impl Color {
-    pub const ALL: [Self; 6] = [Self::Blue, Self::Purple, Self::Orange, Self::Red, Self::Brown, Self::Gray];
+    /// The set, in the order of the rainbow, then the ones without much color.
+    pub const ALL: [Self; 12] = [
+        Self::Blue,
+        Self::Indigo,
+        Self::Purple,
+        Self::Pink,
+        Self::Red,
+        Self::Orange,
+        Self::Yellow,
+        Self::Green,
+        Self::Teal,
+        Self::Brown,
+        Self::Gray,
+        Self::Charcoal,
+    ];
 
     pub fn name(self) -> &'static str {
         match self {
             Self::Blue => crate::tr("Blue"),
+            Self::Indigo => crate::tr("Indigo"),
             Self::Purple => crate::tr("Purple"),
-            Self::Orange => crate::tr("Orange"),
+            Self::Pink => crate::tr("Pink"),
             Self::Red => crate::tr("Red"),
+            Self::Orange => crate::tr("Orange"),
+            Self::Yellow => crate::tr("Yellow"),
+            Self::Green => crate::tr("Green"),
+            Self::Teal => crate::tr("Teal"),
             Self::Brown => crate::tr("Brown"),
             Self::Gray => crate::tr("Gray"),
+            Self::Charcoal => crate::tr("Charcoal"),
+            Self::Custom(_) => crate::tr("Custom Color"),
         }
+    }
+
+    /// The set's colors are dark enough for white text, so that they read the same in light
+    /// and dark style.
+    pub fn rgb(self) -> Rgb {
+        Rgb(match self {
+            Self::Blue => [0x1c, 0x71, 0xd8],
+            Self::Indigo => [0x4a, 0x4d, 0xbf],
+            Self::Purple => [0x81, 0x3d, 0x9c],
+            Self::Pink => [0xb5, 0x28, 0x6b],
+            Self::Red => [0xc0, 0x1c, 0x28],
+            Self::Orange => [0xc6, 0x46, 0x00],
+            Self::Yellow => [0x94, 0x62, 0x00],
+            Self::Green => [0x1d, 0x7a, 0x45],
+            Self::Teal => [0x11, 0x77, 0x7f],
+            Self::Brown => [0x86, 0x5e, 0x3c],
+            Self::Gray => [0x5e, 0x5c, 0x64],
+            Self::Charcoal => [0x2e, 0x2c, 0x33],
+            Self::Custom(rgb) => return rgb,
+        })
+    }
+
+    /// A short name for the color, usable in a style class: "blue", or "c1a2b3c" for a custom one.
+    pub fn slug(self) -> String {
+        match self {
+            Self::Custom(rgb) => format!("c{}", &rgb.to_string()[1..]),
+            set => format!("{set:?}").to_lowercase(),
+        }
+    }
+
+    /// Whether black text reads better than white on this color, as WCAG measures contrast.
+    pub fn wants_dark_text(self) -> bool {
+        let light = |v: u8| {
+            let v = f64::from(v) / 255.0;
+            if v <= 0.03928 { v / 12.92 } else { ((v + 0.055) / 1.055).powf(2.4) }
+        };
+        let [r, g, b] = self.rgb().0;
+        let l = 0.2126 * light(r) + 0.7152 * light(g) + 0.0722 * light(b);
+        (l + 0.05) / 0.05 > 1.05 / (l + 0.05)
     }
 }
 
@@ -514,6 +616,20 @@ pub(crate) fn copy_folder(from: &Path, to: &Path) -> Result<()> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn colors() {
+        assert!(Color::ALL.iter().all(|c| !c.wants_dark_text()), "the set carries white text");
+        assert!(Color::Custom(Rgb([0xf6, 0xd3, 0x2d])).wants_dark_text());
+        assert!(!Color::Custom(Rgb([0x10, 0x10, 0x60])).wants_dark_text());
+        let custom = Color::Custom("#1A2b3c".parse().unwrap());
+        assert_eq!((custom.slug(), Color::Charcoal.slug()), ("c1a2b3c".into(), "charcoal".into()));
+        assert_eq!(serde_json::to_string(&custom).unwrap(), r##"{"custom":"#1a2b3c"}"##);
+        assert_eq!(serde_json::from_str::<Color>(r##"{"custom":"#1a2b3c"}"##).unwrap(), custom);
+        assert_eq!(serde_json::from_str::<Color>(r#""teal""#).unwrap(), Color::Teal);
+        assert!(serde_json::from_str::<Color>(r##"{"custom":"red"}"##).is_err());
+        assert!("#12345".parse::<Rgb>().is_err() && "#ééé".parse::<Rgb>().is_err());
+    }
+
     use super::*;
 
     #[test]

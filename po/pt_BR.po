@@ -185,13 +185,13 @@ msgstr "{0} está na lista"
 
 #: crates/blendhub/src/builds.rs:618 crates/blendhub/src/changes.rs:305
 #: crates/blendhub/src/changes.rs:336 crates/blendhub/src/connect.rs:193
-#: crates/blendhub/src/details.rs:132 crates/blendhub/src/dialogs.rs:179
+#: crates/blendhub/src/details.rs:132 crates/blendhub/src/dialogs.rs:177
 #: crates/blendhub/src/instances.rs:371 crates/blendhub/src/resource.rs:552
 #: crates/blendhub/src/secrets.rs:104
 msgid "Something went wrong"
 msgstr "Algo deu errado"
 
-#: crates/blendhub/src/builds.rs:633 crates/blendhub/src/details.rs:334
+#: crates/blendhub/src/builds.rs:633 crates/blendhub/src/details.rs:332
 #: crates/blendhub/src/instances.rs:379 crates/blendhub-core/src/error.rs:64
 msgid "Close this Blender first"
 msgstr "Feche este Blender primeiro"
@@ -216,7 +216,7 @@ msgstr "Mover {0} para a lixeira?"
 
 #. The letter after _ is the keyboard shortcut.
 #: crates/blendhub/src/builds.rs:657 crates/blendhub/src/connect.rs:251
-#: crates/blendhub/src/details.rs:346 crates/blendhub/src/instances.rs:393
+#: crates/blendhub/src/details.rs:344 crates/blendhub/src/instances.rs:393
 #: crates/blendhub/src/resource.rs:348
 msgid "_Cancel"
 msgstr "_Cancelar"
@@ -422,7 +422,7 @@ msgid "Superhive’s Instructions"
 msgstr "Instruções da Superhive"
 
 #: crates/blendhub/src/connect.rs:58 crates/blendhub/src/details.rs:201
-#: crates/blendhub/src/dialogs.rs:83 crates/blendhub/src/dialogs.rs:311
+#: crates/blendhub/src/dialogs.rs:83 crates/blendhub/src/dialogs.rs:309
 msgid "Name"
 msgstr "Nome"
 
@@ -456,7 +456,7 @@ msgstr ""
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: crates/blendhub/src/connect.rs:92 crates/blendhub/src/dialogs.rs:261
+#: crates/blendhub/src/connect.rs:92 crates/blendhub/src/dialogs.rs:259
 #: crates/blendhub/src/resource.rs:623
 msgid "Save"
 msgstr "Salvar"
@@ -582,7 +582,7 @@ msgstr "Remover faixa"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
 #: crates/blendhub/src/details.rs:131 crates/blendhub/src/details.rs:144
-#: crates/blendhub/src/dialogs.rs:368
+#: crates/blendhub/src/dialogs.rs:366
 msgid "Could not save: {0}"
 msgstr "Não foi possível salvar: {0}"
 
@@ -594,63 +594,59 @@ msgstr "Compilação ausente"
 msgid "Launch"
 msgstr "Iniciar"
 
-#: crates/blendhub/src/details.rs:212 crates/blendhub/src/dialogs.rs:85
-msgid "Color"
-msgstr "Cor"
-
-#: crates/blendhub/src/details.rs:218
+#: crates/blendhub/src/details.rs:216
 msgid "Blender"
 msgstr "Blender"
 
-#: crates/blendhub/src/details.rs:221 crates/blendhub/src/dialogs.rs:98
+#: crates/blendhub/src/details.rs:219 crates/blendhub/src/dialogs.rs:96
 msgid "Settings"
 msgstr "Configurações"
 
-#: crates/blendhub/src/details.rs:223
+#: crates/blendhub/src/details.rs:221
 msgid "Private to this instance"
 msgstr "Próprias desta instância"
 
-#: crates/blendhub/src/details.rs:224 crates/blendhub/src/dialogs.rs:107
+#: crates/blendhub/src/details.rs:222 crates/blendhub/src/dialogs.rs:105
 msgid "Shared with Blender outside Blendhub"
 msgstr "Compartilhadas com o Blender fora do Blendhub"
 
-#: crates/blendhub/src/details.rs:230
+#: crates/blendhub/src/details.rs:228
 msgid "Open Settings Folder"
 msgstr "Abrir pasta de configurações"
 
-#: crates/blendhub/src/details.rs:239 crates/blendhub/src/dialogs.rs:261
+#: crates/blendhub/src/details.rs:237 crates/blendhub/src/dialogs.rs:259
 msgid "Launch Options"
 msgstr "Opções de inicialização"
 
-#: crates/blendhub/src/details.rs:278 crates/blendhub/src/window.rs:34
+#: crates/blendhub/src/details.rs:276 crates/blendhub/src/window.rs:34
 msgid "Resources"
 msgstr "Recursos"
 
-#: crates/blendhub/src/details.rs:280 crates/blendhub/src/resource.rs:585
+#: crates/blendhub/src/details.rs:278 crates/blendhub/src/resource.rs:585
 msgid "Add…"
 msgstr "Adicionar…"
 
-#: crates/blendhub/src/details.rs:283
+#: crates/blendhub/src/details.rs:281
 msgid "Add-ons, themes and asset libraries of this instance show up here"
 msgstr ""
 "Os complementos, temas e bibliotecas de recursos desta instância aparecem "
 "aqui"
 
-#: crates/blendhub/src/details.rs:285
+#: crates/blendhub/src/details.rs:283
 msgid "Pinned resources keep their version when others update"
 msgstr "Recursos fixados mantêm a versão quando os outros são atualizados"
 
-#: crates/blendhub/src/details.rs:310 crates/blendhub/src/dialogs.rs:93
+#: crates/blendhub/src/details.rs:308 crates/blendhub/src/dialogs.rs:91
 msgid "Build"
 msgstr "Compilação"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/details.rs:340
+#: crates/blendhub/src/details.rs:338
 msgid "Use {0} for “{1}”?"
 msgstr "Usar {0} para “{1}”?"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/details.rs:341
+#: crates/blendhub/src/details.rs:339
 msgid ""
 "Its settings and add-ons move along, but some add-ons may not work in the "
 "other version. A copy keeps the one with {0} as it is."
@@ -659,22 +655,22 @@ msgstr ""
 "não funcionar na outra versão. Uma cópia mantém a de {0} como está."
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/details.rs:347
+#: crates/blendhub/src/details.rs:345
 msgid "Change _Without Copy"
 msgstr "Trocar _sem cópia"
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/details.rs:348
+#: crates/blendhub/src/details.rs:346
 msgid "Make a Copy and _Change"
 msgstr "Fazer uma cópia e _trocar"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/details.rs:362
+#: crates/blendhub/src/details.rs:360
 msgid "No copy could be made: {0}"
 msgstr "Não foi possível fazer a cópia: {0}"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/details.rs:372
+#: crates/blendhub/src/details.rs:370
 msgid "{0} now uses Blender {1}"
 msgstr "{0} agora usa o Blender {1}"
 
@@ -682,164 +678,164 @@ msgstr "{0} agora usa o Blender {1}"
 msgid "Download Blender first, or add one that is on this computer"
 msgstr "Baixe o Blender primeiro, ou adicione um que esteja neste computador"
 
-#: crates/blendhub/src/dialogs.rs:101
+#: crates/blendhub/src/dialogs.rs:99
 msgid "Start Fresh"
 msgstr "Começar do zero"
 
-#: crates/blendhub/src/dialogs.rs:101
+#: crates/blendhub/src/dialogs.rs:99
 msgid "Default settings, private to this instance"
 msgstr "Configurações padrão, próprias desta instância"
 
-#: crates/blendhub/src/dialogs.rs:102
+#: crates/blendhub/src/dialogs.rs:100
 msgid "Copy Existing Blender Settings"
 msgstr "Copiar as configurações existentes do Blender"
 
-#: crates/blendhub/src/dialogs.rs:106
+#: crates/blendhub/src/dialogs.rs:104
 msgid "Use Existing Blender Settings"
 msgstr "Usar as configurações existentes do Blender"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/dialogs.rs:123
+#: crates/blendhub/src/dialogs.rs:121
 msgid "From {0} {1}, then separate"
 msgstr "Do {0} {1}, depois separadas"
 
-#: crates/blendhub/src/dialogs.rs:124
+#: crates/blendhub/src/dialogs.rs:122
 msgid "No settings found on this computer"
 msgstr "Nenhuma configuração encontrada neste computador"
 
-#: crates/blendhub/src/dialogs.rs:150
+#: crates/blendhub/src/dialogs.rs:148
 msgid "New Instance"
 msgstr "Nova instância"
 
-#: crates/blendhub/src/dialogs.rs:150
+#: crates/blendhub/src/dialogs.rs:148
 msgid "Create"
 msgstr "Criar"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/dialogs.rs:170 crates/blendhub/src/instances.rs:369
+#: crates/blendhub/src/dialogs.rs:168 crates/blendhub/src/instances.rs:369
 msgid "{0} created"
 msgstr "{0} criada"
 
-#: crates/blendhub/src/dialogs.rs:192
+#: crates/blendhub/src/dialogs.rs:190
 msgid "Vulkan"
 msgstr "Vulkan"
 
-#: crates/blendhub/src/dialogs.rs:193
+#: crates/blendhub/src/dialogs.rs:191
 msgid "OpenGL"
 msgstr "OpenGL"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/dialogs.rs:198
+#: crates/blendhub/src/dialogs.rs:196
 msgid "{0} variable"
 msgid_plural "{0} variables"
 msgstr[0] "{0} variável"
 msgstr[1] "{0} variáveis"
 
-#: crates/blendhub/src/dialogs.rs:200
+#: crates/blendhub/src/dialogs.rs:198
 msgid "in a terminal"
 msgstr "num terminal"
 
-#: crates/blendhub/src/dialogs.rs:201
+#: crates/blendhub/src/dialogs.rs:199
 msgid "Standard"
 msgstr "Padrão"
 
-#: crates/blendhub/src/dialogs.rs:214
+#: crates/blendhub/src/dialogs.rs:212
 msgid "Arguments"
 msgstr "Argumentos"
 
-#: crates/blendhub/src/dialogs.rs:217
+#: crates/blendhub/src/dialogs.rs:215
 msgid "Graphics"
 msgstr "Gráficos"
 
-#: crates/blendhub/src/dialogs.rs:218
+#: crates/blendhub/src/dialogs.rs:216
 msgid "Automatic"
 msgstr "Automático"
 
-#: crates/blendhub/src/dialogs.rs:227
+#: crates/blendhub/src/dialogs.rs:225
 msgid "Open in a Terminal"
 msgstr "Abrir num terminal"
 
-#: crates/blendhub/src/dialogs.rs:228
+#: crates/blendhub/src/dialogs.rs:226
 msgid "Shows messages from Blender and its add-ons"
 msgstr "Mostra as mensagens do Blender e dos complementos"
 
-#: crates/blendhub/src/dialogs.rs:238
+#: crates/blendhub/src/dialogs.rs:236
 msgid "Add Variable"
 msgstr "Adicionar variável"
 
-#: crates/blendhub/src/dialogs.rs:242
+#: crates/blendhub/src/dialogs.rs:240
 msgid "Environment Variables"
 msgstr "Variáveis de ambiente"
 
-#: crates/blendhub/src/dialogs.rs:257
+#: crates/blendhub/src/dialogs.rs:255
 msgid "Command"
 msgstr "Comando"
 
-#: crates/blendhub/src/dialogs.rs:317
+#: crates/blendhub/src/dialogs.rs:315
 msgid "Value"
 msgstr "Valor"
 
-#: crates/blendhub/src/dialogs.rs:323
+#: crates/blendhub/src/dialogs.rs:321
 msgid "Remove"
 msgstr "Remover"
 
-#: crates/blendhub/src/dialogs.rs:367
+#: crates/blendhub/src/dialogs.rs:365
 msgid "Launch options saved"
 msgstr "Opções de inicialização salvas"
 
-#: crates/blendhub/src/dialogs.rs:381
+#: crates/blendhub/src/dialogs.rs:379
 msgid "Blender Files"
 msgstr "Arquivos do Blender"
 
-#: crates/blendhub/src/dialogs.rs:383 crates/blendhub/src/welcome.rs:167
+#: crates/blendhub/src/dialogs.rs:381 crates/blendhub/src/welcome.rs:167
 msgid "Open .blend Files with Blendhub"
 msgstr "Abrir arquivos .blend com o Blendhub"
 
-#: crates/blendhub/src/dialogs.rs:384
+#: crates/blendhub/src/dialogs.rs:382
 msgid "Makes Blendhub the default app for .blend files"
 msgstr "Torna o Blendhub o aplicativo padrão para arquivos .blend"
 
-#: crates/blendhub/src/dialogs.rs:388
+#: crates/blendhub/src/dialogs.rs:386
 msgid "Ask Which Instance to Use"
 msgstr "Perguntar qual instância usar"
 
-#: crates/blendhub/src/dialogs.rs:391
+#: crates/blendhub/src/dialogs.rs:389
 msgid "Shows a chooser each time a file is opened"
 msgstr "Mostra uma escolha toda vez que um arquivo é aberto"
 
-#: crates/blendhub/src/dialogs.rs:393
+#: crates/blendhub/src/dialogs.rs:391
 msgid "Files open in the closest matching version"
 msgstr "Os arquivos abrem na versão mais próxima"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/dialogs.rs:412
+#: crates/blendhub/src/dialogs.rs:410
 msgid "This could not be changed: {0}"
 msgstr "Não foi possível alterar isto: {0}"
 
-#: crates/blendhub/src/dialogs.rs:427
+#: crates/blendhub/src/dialogs.rs:425
 msgid "Remembered Files"
 msgstr "Arquivos lembrados"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/dialogs.rs:428
+#: crates/blendhub/src/dialogs.rs:426
 msgid "{0} file always opens with the same instance"
 msgid_plural "{0} files always open with the same instance"
 msgstr[0] "{0} arquivo sempre abre com a mesma instância"
 msgstr[1] "{0} arquivos sempre abrem com a mesma instância"
 
-#: crates/blendhub/src/dialogs.rs:435
+#: crates/blendhub/src/dialogs.rs:433
 msgid "Forget"
 msgstr "Esquecer"
 
-#: crates/blendhub/src/dialogs.rs:447
+#: crates/blendhub/src/dialogs.rs:445
 msgid "Launching"
 msgstr "Inicialização"
 
-#: crates/blendhub/src/dialogs.rs:449 crates/blendhub/src/welcome.rs:172
+#: crates/blendhub/src/dialogs.rs:447 crates/blendhub/src/welcome.rs:172
 msgid "Close Blendhub After Launching"
 msgstr "Fechar o Blendhub depois de iniciar"
 
-#: crates/blendhub/src/dialogs.rs:450
+#: crates/blendhub/src/dialogs.rs:448
 msgid ""
 "Blendhub quits once Blender is open. Add-on changes that wait for Blender to "
 "close are made the next time Blendhub opens"
@@ -847,16 +843,16 @@ msgstr ""
 "O Blendhub fecha assim que o Blender abre. Alterações de complementos que "
 "esperam o Blender fechar são feitas na próxima vez que o Blendhub abrir"
 
-#: crates/blendhub/src/dialogs.rs:457 crates/blendhub/src/resources.rs:38
+#: crates/blendhub/src/dialogs.rs:455 crates/blendhub/src/resources.rs:38
 #: crates/blendhub/src/resources.rs:428
 msgid "Updates"
 msgstr "Atualizações"
 
-#: crates/blendhub/src/dialogs.rs:459
+#: crates/blendhub/src/dialogs.rs:457
 msgid "Watch the Downloads Folder"
 msgstr "Observar a pasta Downloads"
 
-#: crates/blendhub/src/dialogs.rs:460
+#: crates/blendhub/src/dialogs.rs:458
 msgid ""
 "Adds new versions of resources in the library when they arrive, such as ones "
 "from Gumroad. Without this, the folder is watched for an hour after Get "
@@ -866,19 +862,19 @@ msgstr ""
 "do Gumroad. Sem isto, a pasta é observada por uma hora depois de “Obter "
 "atualização”"
 
-#: crates/blendhub/src/dialogs.rs:475
+#: crates/blendhub/src/dialogs.rs:473
 msgid "Storage"
 msgstr "Armazenamento"
 
-#: crates/blendhub/src/dialogs.rs:478
+#: crates/blendhub/src/dialogs.rs:476
 msgid "Library Folder"
 msgstr "Pasta da biblioteca"
 
-#: crates/blendhub/src/dialogs.rs:482
+#: crates/blendhub/src/dialogs.rs:480
 msgid "Open Folder"
 msgstr "Abrir pasta"
 
-#: crates/blendhub/src/dialogs.rs:496
+#: crates/blendhub/src/dialogs.rs:494
 msgid "Preferences"
 msgstr "Preferências"
 
@@ -1819,6 +1815,18 @@ msgstr "{0} está pronto na instância “{1}”"
 msgid "The instance could not be made: {0}"
 msgstr "Não foi possível criar a instância: {0}"
 
+#: crates/blendhub/src/widgets.rs:28 crates/blendhub/src/widgets.rs:48
+msgid "Color"
+msgstr "Cor"
+
+#: crates/blendhub/src/widgets.rs:79
+msgid "Custom Color…"
+msgstr "Cor personalizada…"
+
+#: crates/blendhub/src/widgets.rs:117 crates/blendhub-core/src/instance.rs:110
+msgid "Custom Color"
+msgstr "Cor personalizada"
+
 #: crates/blendhub/src/window.rs:33
 msgid "Instances"
 msgstr "Instâncias"
@@ -2000,29 +2008,53 @@ msgstr "Este projeto ainda não tem uma versão com um complemento"
 msgid "The archive is empty"
 msgstr "O arquivo compactado está vazio"
 
-#: crates/blendhub-core/src/instance.rs:42
+#: crates/blendhub-core/src/instance.rs:98
 msgid "Blue"
 msgstr "Azul"
 
-#: crates/blendhub-core/src/instance.rs:43
+#: crates/blendhub-core/src/instance.rs:99
+msgid "Indigo"
+msgstr "Anil"
+
+#: crates/blendhub-core/src/instance.rs:100
 msgid "Purple"
 msgstr "Roxo"
 
-#: crates/blendhub-core/src/instance.rs:44
-msgid "Orange"
-msgstr "Laranja"
+#: crates/blendhub-core/src/instance.rs:101
+msgid "Pink"
+msgstr "Rosa"
 
-#: crates/blendhub-core/src/instance.rs:45
+#: crates/blendhub-core/src/instance.rs:102
 msgid "Red"
 msgstr "Vermelho"
 
-#: crates/blendhub-core/src/instance.rs:46
+#: crates/blendhub-core/src/instance.rs:103
+msgid "Orange"
+msgstr "Laranja"
+
+#: crates/blendhub-core/src/instance.rs:104
+msgid "Yellow"
+msgstr "Amarelo"
+
+#: crates/blendhub-core/src/instance.rs:105
+msgid "Green"
+msgstr "Verde"
+
+#: crates/blendhub-core/src/instance.rs:106
+msgid "Teal"
+msgstr "Verde-azulado"
+
+#: crates/blendhub-core/src/instance.rs:107
 msgid "Brown"
 msgstr "Marrom"
 
-#: crates/blendhub-core/src/instance.rs:47
+#: crates/blendhub-core/src/instance.rs:108
 msgid "Gray"
 msgstr "Cinza"
+
+#: crates/blendhub-core/src/instance.rs:109
+msgid "Charcoal"
+msgstr "Grafite"
 
 #: crates/blendhub-core/src/package.rs:30
 msgid "Add-on"

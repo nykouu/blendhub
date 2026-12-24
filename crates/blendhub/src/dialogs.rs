@@ -3,7 +3,7 @@
 use crate::{
     desktop,
     state::State,
-    widgets::{color_buttons, heading, open_folder, short_path},
+    widgets::{color_row, heading, open_folder, short_path},
 };
 use adw::prelude::*;
 use blendhub_core::{Channel, Color, Graphics, InstalledBuild, Instance, Options, Start, normal_settings_for};
@@ -82,10 +82,8 @@ pub fn new_instance(state: &Rc<State>, wanted: Option<&str>, near: &impl IsA<gtk
     let looks = adw::PreferencesGroup::new();
     let name = adw::EntryRow::builder().title(tr("Name")).activates_default(true).build();
     looks.add(&name);
-    let color_row = adw::ActionRow::builder().title(tr("Color")).build();
     let picked = color.clone();
-    color_row.add_suffix(&color_buttons(color.get(), move |c| picked.set(c)));
-    looks.add(&color_row);
+    looks.add(&color_row(color.get(), move |c| picked.set(c)));
     column.append(&looks);
 
     let finished = builds.iter().find(|b| matches!(b.channel, Channel::Stable | Channel::Lts));
