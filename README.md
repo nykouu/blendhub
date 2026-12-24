@@ -43,6 +43,12 @@ mirrors: ftp.nluug.nl, mirrors.ocf.berkeley.edu and mirror.clarkson.edu. A build
 against the checksum list of blender.org or another mirror, never against the list of the mirror it came
 from. Daily and experimental builds come from builder.blender.org.
 
+Releases go back to Blender 2.40 (2005), the first with Linux builds for 64-bit PCs. Releases before
+2.80 were made for the systems of their time and are marked as such: many need libraries that current
+systems no longer have and will not start. Checksums before 2.79 are MD5 values, and some releases of
+2.57–2.76 have no checksum list at all. Before 2.50, Blender keeps its settings in `~/.blender` whatever
+the instance says.
+
 ## Forks
 
 The Builds page's Forks tab offers the newest releases of Bforartists and UPBGE from their GitHub pages,

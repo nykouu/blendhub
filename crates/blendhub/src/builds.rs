@@ -363,6 +363,8 @@ impl BuildsPage {
             facts = vec![tr("The files are gone").into()];
         } else if newer.is_some() {
             facts.push(tr("newer build available").into());
+        } else if build.fork == Fork::Blender && build.version.is_vintage() {
+            facts.push(tr("may not start on current systems").into());
         }
         let number = if build.fork == Fork::Blender { build.version.to_string() } else { build.number() };
         let (row, text, end) = build_row(&number, &build.title());
@@ -461,6 +463,9 @@ impl BuildsPage {
             );
             facts.extend(build.date.and_then(day));
             facts.extend(build.size.map(|s| glib::format_size(s).to_string()));
+            if build.fork == Fork::Blender && build.version.is_vintage() {
+                facts.push(tr("may not start on current systems").into());
+            }
             if !facts.is_empty() {
                 text.append(&subtitle(&facts.join(" • ")));
             }

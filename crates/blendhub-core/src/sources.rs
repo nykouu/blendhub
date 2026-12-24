@@ -23,8 +23,8 @@ const MIRRORS: [&str; 3] = [
 const BUILDER: &str = "https://builder.blender.org/download/";
 const GITHUB: &str = "https://api.github.com/";
 const EXTENSIONS: &str = "https://extensions.blender.org/";
-/// Oldest series that is listed.
-const OLDEST: (u32, u32) = (3, 0);
+/// Oldest series that is listed: the first with Linux builds for 64-bit PCs.
+const OLDEST: (u32, u32) = (2, 40);
 /// Requests made at the same time for release folders.
 const PARALLEL: usize = 4;
 
@@ -47,6 +47,8 @@ struct Folder {
     version: Version,
     size: Option<u64>,
     date: Option<i64>,
+    /// The folder's list of checksums for the file, if it has one.
+    sums: Option<String>,
 }
 
 impl Sources {
@@ -137,7 +139,7 @@ impl Sources {
         let mut series = parse_index(&index);
         series.retain(|(n, _), _| *n >= OLDEST);
 
-        let cache_file = self.cache.as_ref().map(|c| c.join("releases.json"));
+        let cache_file = self.cache.as_ref().map(|c| c.join("releases-2.json"));
         let old: HashMap<String, Folder> = cache_file
             .as_ref()
             .and_then(|f| fs::read_to_string(f).ok())
@@ -176,6 +178,10 @@ impl Sources {
 
         let mut builds: Vec<_> = found
             .iter()
+            // Letter releases sometimes have folders of their own (Blender2.49b): the newest wins.
+            .filter(|(_, f)| {
+                !found.iter().any(|(_, g)| g.version.series() == f.version.series() && g.version > f.version)
+            })
             .map(|(name, f)| RemoteBuild {
                 channel: if f.version.is_lts() { Channel::Lts } else { Channel::Stable },
                 version: f.version,
@@ -183,7 +189,10 @@ impl Sources {
                 branch: String::new(),
                 hash: None,
                 url: format!("{base}{name}/{}", f.file),
-                checksum: Checksum::ListedAt(format!("{base}{name}/blender-{}.sha256", f.version)),
+                checksum: match &f.sums {
+                    Some(list) => Checksum::ListedAt(format!("{base}{name}/{list}")),
+                    None => Checksum::Unknown,
+                },
                 size: f.size,
                 date: f.date,
                 fork: Fork::Blender,
@@ -264,8 +273,9 @@ fn size_in(text: &str) -> Option<u64> {
 
 /// Release folders by series, each with the date text the server shows beside it.
 fn parse_index(html: &str) -> BTreeMap<Series, String> {
-    static LINK: LazyLock<Regex> =
-        LazyLock::new(|| Regex::new(r#"href="(?:[^"]*/)?(Blender(\d+)\.(\d+))/?"[^>]*>[^<]*</a>([^\n]*)"#).unwrap());
+    static LINK: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r#"href="(?:[^"]*/)?(Blender(\d+)\.(\d+)[a-z]?)/?"[^>]*>[^<]*</a>([^\n]*)"#).unwrap()
+    });
     LINK.captures_iter(html)
         .filter_map(|c| {
             let number = (c[2].parse().ok()?, c[3].parse().ok()?);
@@ -276,24 +286,70 @@ fn parse_index(html: &str) -> BTreeMap<Series, String> {
         .collect()
 }
 
+/// The newest release in a folder for this computer, and how well each file suits it.
+///
+/// The names changed over the years: blender-5.3.1-linux-x64.tar.xz, blender-2.83.0-linux64.tar.xz,
+/// blender-2.79b-linux-glibc219-x86_64.tar.bz2, blender-2.49b-linux-glibc236-py26-x86_64.tar.bz2,
+/// blender-2.40-linux-glibc2.3.2-x86_64-py24-static.tar.bz2. Test versions (2.80rc1, 2.5-alpha0)
+/// do not match.
 fn newest_in_folder(html: &str, stamp: &str) -> Option<Folder> {
     static LINK: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(r#"href="(?:[^"]*/)?(blender-(\d+\.\d+\.\d+)-linux-([a-z0-9]+)\.tar\.xz)"[^>]*>[^<]*</a>([^\n]*)"#)
-            .unwrap()
+        Regex::new(
+            r#"href="(?:[^"]*/)?(blender-(\d+\.\d+(?:\.\d+)?[a-z]?)-linux([-.a-z0-9_]*?)\.tar\.(?:xz|bz2|gz))"[^>]*>[^<]*</a>([^\n]*)"#,
+        )
+        .unwrap()
     });
     LINK.captures_iter(html)
-        .filter(|c| &c[3] == arch().0)
         .filter_map(|c| {
+            let fit = fit(&c[3])?;
             let rest = after_link(&c[4]);
-            Some(Folder {
+            let version: Version = c[2].parse().ok()?;
+            let folder = Folder {
                 stamp: stamp.to_owned(),
                 file: c[1].to_owned(),
-                version: c[2].parse().ok()?,
+                version,
                 size: size_in(&rest),
                 date: stamp_in(&rest).and_then(|(d, _)| parse_date(d)),
-            })
+                sums: sums_for(html, version),
+            };
+            Some(((version, fit), folder))
         })
-        .max_by_key(|f| f.version)
+        .max_by_key(|(key, _)| *key)
+        .map(|(_, f)| f)
+}
+
+/// How well a file suits this computer, from what follows "linux" in its name; `None` when it is
+/// for another kind of computer. Among old builds of one version, the self-contained ("static")
+/// ones come first, because the others need libraries current systems lack; then the newest
+/// Python and C library they were made with.
+fn fit(name: &str) -> Option<(bool, u32, u32)> {
+    let words: Vec<&str> = name.split('-').filter(|w| !w.is_empty()).collect();
+    let ours = match arch().0 {
+        "x64" => name == "64" || words.iter().any(|w| *w == "x64" || *w == "x86_64"),
+        a => words.iter().any(|w| *w == a || *w == arch().1),
+    };
+    if !ours {
+        return None;
+    }
+    let number = |prefix: &str| {
+        words.iter().find_map(|w| w.strip_prefix(prefix)?.replace('.', "").parse::<u32>().ok()).unwrap_or(0)
+    };
+    Some((words.contains(&"static"), number("py"), number("glibc")))
+}
+
+/// Which of a folder's checksum lists holds this version. SHA-256 lists came with 2.79, MD5 lists
+/// before; some old folders have none.
+fn sums_for(html: &str, version: Version) -> Option<String> {
+    let short = version.to_string().replace('.', "");
+    [
+        format!("blender-{version}.sha256"),
+        format!("release{short}.sha256"),
+        format!("blender-{version}.md5"),
+        format!("release{short}.md5"),
+        "checksums.md5".to_owned(),
+    ]
+    .into_iter()
+    .find(|name| html.contains(&format!("href=\"{name}\"")) || html.contains(&format!("/{name}\"")))
 }
 
 /// "08-Dec-2026" or "2026-Dec-08" as Unix time.
@@ -375,10 +431,12 @@ mod tests {
             <a href=\"Blender3.6/\">Blender3.6/</a>      17-Jun-2025 08:37       -\n\
             <a href=\"Blender5.3/\">Blender5.3/</a>      08-Dec-2026 10:11       -\n\
             <a href=\"BlenderBenchmark2.0/\">BlenderBenchmark2.0/</a>  01-Jan-2020 00:00 -\n\
-            <a href=\"Blender2.49b/\">Blender2.49b/</a>  01-Jan-2010 00:00 -\n";
+            <a href=\"Blender2.49b/\">Blender2.49b/</a>  01-Jan-2010 00:00 -\n\
+            <a href=\"Blender2.53beta/\">Blender2.53beta/</a>  01-Jan-2010 00:00 -\n";
         let found: Vec<_> = parse_index(html).into_iter().collect();
-        assert_eq!(found.len(), 2);
-        assert_eq!(found[1], (((5, 3), "Blender5.3".into()), "08-Dec-2026 10:11".into()));
+        assert_eq!(found.len(), 3);
+        assert_eq!(found[0].0, ((2, 49), "Blender2.49b".into()));
+        assert_eq!(found[2], (((5, 3), "Blender5.3".into()), "08-Dec-2026 10:11".into()));
     }
 
     #[test]
@@ -399,6 +457,82 @@ mod tests {
         let plain = "<a href=\"blender-5.3.1-linux-x64.tar.xz\">blender-5.3.1-linux-x64.tar.xz</a>                     08-Dec-2026 10:06           405880728\n";
         assert_eq!(newest_in_folder(plain, "s").unwrap().size, Some(405_880_728));
         assert_eq!(parse_date("2026-Dec-08"), parse_date("08-Dec-2026"));
+    }
+
+    #[test]
+    fn old_folders() {
+        let page = |files: &[&str]| {
+            files.iter().map(|f| format!("<a href=\"{f}\">{f}</a> 01-Jan-2010 00:00 1000\n")).collect::<String>()
+        };
+        let pick = |files: &[&str]| newest_in_folder(&page(files), "").map(|f| (f.file, f.version.to_string(), f.sums));
+        if arch().0 != "x64" {
+            return;
+        }
+        assert_eq!(
+            pick(&[
+                "blender-2.79a-linux-glibc219-x86_64.tar.bz2",
+                "blender-2.79b-linux-glibc219-i686.tar.bz2",
+                "blender-2.79b-linux-glibc219-x86_64.tar.bz2",
+                "release279b.md5",
+                "release279b.sha256",
+                "release279a.sha256"
+            ]),
+            Some((
+                "blender-2.79b-linux-glibc219-x86_64.tar.bz2".into(),
+                "2.79b".into(),
+                Some("release279b.sha256".into())
+            ))
+        );
+        assert_eq!(
+            pick(&["blender-2.80rc3-linux-glibc217-x86_64.tar.bz2", "blender-2.80-linux-glibc217-x86_64.tar.bz2"]),
+            Some(("blender-2.80-linux-glibc217-x86_64.tar.bz2".into(), "2.80".into(), None))
+        );
+        assert_eq!(
+            pick(&["blender-2.83.9-linux64.tar.xz", "blender-2.83.20-linux-x64.tar.xz", "blender-2.83.20.sha256"]),
+            Some(("blender-2.83.20-linux-x64.tar.xz".into(), "2.83.20".into(), Some("blender-2.83.20.sha256".into())))
+        );
+        assert_eq!(pick(&["blender-2.82a-linux64.tar.xz"]).unwrap().1, "2.82a");
+        assert_eq!(
+            pick(&[
+                "blender-2.49b-linux-glibc236-py25-x86_64.tar.bz2",
+                "blender-2.49b-linux-glibc236-py26-x86_64.tar.bz2",
+                "blender-2.49b-linux-glibc236-py26-i386.tar.bz2",
+                "release249b.md5"
+            ]),
+            Some((
+                "blender-2.49b-linux-glibc236-py26-x86_64.tar.bz2".into(),
+                "2.49b".into(),
+                Some("release249b.md5".into())
+            ))
+        );
+        assert_eq!(
+            pick(&[
+                "blender-2.40-linux-glibc2.3.2-x86_64-py24-static.tar.bz2",
+                "blender-2.40-linux-glibc2.3.2-x86_64-py24.tar.bz2",
+                "blender-2.40-linux-glibc2.3.2-x86_64-py23-static.tar.bz2",
+                "blender-2.40-linux-glibc232-py24-i386.tar.bz2"
+            ])
+            .unwrap()
+            .0,
+            "blender-2.40-linux-glibc2.3.2-x86_64-py24-static.tar.bz2"
+        );
+        assert_eq!(
+            pick(&["blender-2.65a-linux-glibc27-x86_64.tar.bz2", "blender-2.65a-linux-glibc211-x86_64.tar.bz2"])
+                .unwrap()
+                .0,
+            "blender-2.65a-linux-glibc211-x86_64.tar.bz2"
+        );
+        assert_eq!(
+            pick(&[
+                "blender-2.5-alpha2-linux-glibc27-x86_64.tar.bz2",
+                "blender-2.27.NewPy1-linux-glibc2.3.2-i386.tar.gz"
+            ]),
+            None
+        );
+        assert_eq!(
+            pick(&["blender-2.37a-linux-glibc2.2.5-i386.tar.bz2", "blender-2.37a-linux-glibc2.3.2-powerpc.tar.gz"]),
+            None
+        );
     }
 
     #[test]

@@ -33,6 +33,23 @@ fn archive(version: &str, program: bool) -> Vec<u8> {
     tar.into_inner().unwrap().finish().unwrap()
 }
 
+/// An archive shaped like Blender 2.79b's: packed with bzip2, under a name with the C library in it.
+fn old_archive() -> Vec<u8> {
+    let mut tar = tar::Builder::new(bzip2::write::BzEncoder::new(Vec::new(), bzip2::Compression::fast()));
+    let script = b"#!/bin/sh\necho 'Blender 2.79 (sub 0)'\n";
+    let mut h = tar::Header::new_gnu();
+    h.set_size(script.len() as u64);
+    h.set_mode(0o755);
+    h.set_cksum();
+    tar.append_data(&mut h, "blender-2.79b-linux-glibc219-x86_64/blender", &script[..]).unwrap();
+    tar.into_inner().unwrap().finish().unwrap()
+}
+
+fn md5(data: &[u8]) -> String {
+    use md5::{Digest, Md5};
+    Md5::digest(data).iter().map(|b| format!("{b:02x}")).collect()
+}
+
 fn sha(data: &[u8]) -> String {
     use sha2::{Digest, Sha256};
     Sha256::digest(data).iter().map(|b| format!("{b:02x}")).collect()
@@ -44,7 +61,11 @@ fn release(server: &Server, version: &str, data: &[u8], sum: &str) {
     server.put("/release/", format!("<a href=\"Blender{series}/\">Blender{series}/</a>  08-Dec-2026 10:11   -\n"));
     server.put(
         &format!("/release/Blender{series}/"),
-        format!("<a href=\"{file}\">{file}</a>  08-Dec-2026 09:12  {}\n", data.len()),
+        format!(
+            "<a href=\"{file}\">{file}</a>  08-Dec-2026 09:12  {}\n\
+             <a href=\"blender-{version}.sha256\">blender-{version}.sha256</a>  08-Dec-2026 09:12  90\n",
+            data.len()
+        ),
     );
     server.put(&format!("/release/Blender{series}/{file}"), data);
     server.put(&format!("/release/Blender{series}/blender-{version}.sha256"), format!("{sum}  {file}\n"));
@@ -389,4 +410,35 @@ fn forks_are_listed_and_installed() {
     fs::set_permissions(other.join("bforartists"), fs::Permissions::from_mode(0o755)).unwrap();
     let e = library.add_existing(&other).unwrap();
     assert_eq!((e.fork, e.version, e.label.as_str()), (Fork::Bforartists, Version::new(5, 4, 0), "5.3.0"));
+}
+
+#[test]
+fn old_release_with_letter_bzip2_and_md5_list() {
+    let (server, dir) = (Server::new(), tempfile::tempdir().unwrap());
+    let data = old_archive();
+    let file = "blender-2.79b-linux-glibc219-x86_64.tar.bz2";
+    server.put("/release/", "<a href=\"Blender2.79/\">Blender2.79/</a>  22-Mar-2018 14:00   -\n");
+    server.put(
+        "/release/Blender2.79/",
+        format!(
+            "<a href=\"blender-2.79b-linux-glibc219-i686.tar.bz2\">x</a>  22-Mar-2018 14:00  9\n\
+             <a href=\"{file}\">{file}</a>  22-Mar-2018 14:00  {}\n\
+             <a href=\"release279b.md5\">release279b.md5</a>  22-Mar-2018 14:00  90\n",
+            data.len()
+        ),
+    );
+    server.put(&format!("/release/Blender2.79/{file}"), &data[..]);
+    server.put("/release/Blender2.79/release279b.md5", format!("{}  {file}\n", md5(&data)));
+    let (s, lib) = (sources(&server, None), Library::new(dir.path()));
+    let build = s.releases().unwrap().remove(0);
+    assert_eq!((build.version.to_string(), build.title()), ("2.79b".into(), "Blender 2.79".into()));
+    assert!(build.version.is_vintage());
+    let done = install(&s, &lib, &build, &Cancel::default(), &|_| {}).unwrap();
+    assert!(done.verified);
+    assert_eq!(names(&dir.path().join("Builds")), ["2.79b", "2.79b.json"]);
+
+    // The older way of writing MD5 lists, and a value that does not match
+    server.put("/release/Blender2.79/release279b.md5", format!("MD5 ({file}) = {}\n", "0".repeat(32)));
+    let again = Library::new(dir.path().join("again"));
+    assert!(matches!(install(&s, &again, &build, &Cancel::default(), &|_| {}), Err(Error::Checksum)));
 }

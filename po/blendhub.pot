@@ -12,7 +12,7 @@ msgstr ""
 msgid "Forks"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:125 crates/blendhub/src/builds.rs:473
+#: crates/blendhub/src/builds.rs:125 crates/blendhub/src/builds.rs:478
 msgid "Installed"
 msgstr ""
 
@@ -41,7 +41,7 @@ msgid "No matches"
 msgstr ""
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:357 crates/blendhub/src/builds.rs:460
+#: crates/blendhub/src/builds.rs:357 crates/blendhub/src/builds.rs:462
 msgid "{0} branch"
 msgstr ""
 
@@ -58,185 +58,189 @@ msgstr ""
 msgid "newer build available"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:379 crates/blendhub/src/builds.rs:472 crates/blendhub/src/downloads.rs:137 crates/blendhub/src/resource.rs:130 crates/blendhub/src/resource.rs:275 crates/blendhub/src/resources.rs:607 crates/blendhub/src/resources.rs:611
+#: crates/blendhub/src/builds.rs:367 crates/blendhub/src/builds.rs:467
+msgid "may not start on current systems"
+msgstr ""
+
+#: crates/blendhub/src/builds.rs:381 crates/blendhub/src/builds.rs:477 crates/blendhub/src/downloads.rs:137 crates/blendhub/src/resource.rs:130 crates/blendhub/src/resource.rs:275 crates/blendhub/src/resources.rs:607 crates/blendhub/src/resources.rs:611
 msgid "Update"
 msgstr ""
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/builds.rs:392
+#: crates/blendhub/src/builds.rs:394
 msgid "_New Instance…"
 msgstr ""
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/builds.rs:393
+#: crates/blendhub/src/builds.rs:395
 msgid "_Launch Without Instance"
 msgstr ""
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/builds.rs:394
+#: crates/blendhub/src/builds.rs:396
 msgid "_Open Folder"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:400 crates/blendhub/src/instances.rs:314 crates/blendhub/src/resource.rs:20
+#: crates/blendhub/src/builds.rs:402 crates/blendhub/src/instances.rs:314 crates/blendhub/src/resource.rs:20
 msgid "Move to _Trash…"
 msgstr ""
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/builds.rs:400
+#: crates/blendhub/src/builds.rs:402
 msgid "_Remove from List"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:407 crates/blendhub/src/details.rs:25 crates/blendhub/src/instances.rs:214 crates/blendhub/src/resource.rs:24
+#: crates/blendhub/src/builds.rs:409 crates/blendhub/src/details.rs:25 crates/blendhub/src/instances.rs:214 crates/blendhub/src/resource.rs:24
 msgid "More Actions"
 msgstr ""
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:454
+#: crates/blendhub/src/builds.rs:456
 msgid "{0} alpha"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:456
+#: crates/blendhub/src/builds.rs:458
 msgid "Release"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:469
+#: crates/blendhub/src/builds.rs:474
 msgid "Downloading"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:469
+#: crates/blendhub/src/builds.rs:474
 msgid "Queued"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:474
+#: crates/blendhub/src/builds.rs:479
 msgid "Download"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:494
+#: crates/blendhub/src/builds.rs:499
 msgid "Bforartists and UPBGE offer no builds for this computer at the moment"
 msgstr ""
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:496
+#: crates/blendhub/src/builds.rs:501
 msgid "blender.org offers no {0} builds for Linux at the moment"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:499
+#: crates/blendhub/src/builds.rs:504
 msgid "No Builds Right Now"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:501 crates/blendhub/src/resources.rs:385
+#: crates/blendhub/src/builds.rs:506 crates/blendhub/src/resources.rs:385
 msgid "No Matches"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:501
+#: crates/blendhub/src/builds.rs:506
 msgid "Try another version number or name"
 msgstr ""
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:559 crates/blendhub/src/open_with.rs:124 crates/blendhub/src/welcome.rs:130
+#: crates/blendhub/src/builds.rs:564 crates/blendhub/src/open_with.rs:124 crates/blendhub/src/welcome.rs:130
 msgid "Blender {0}"
 msgstr ""
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:568
+#: crates/blendhub/src/builds.rs:573
 msgid "{0} is ready"
 msgstr ""
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:569
+#: crates/blendhub/src/builds.rs:574
 msgid "{0} is ready, but no checksum was published for it"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:570
+#: crates/blendhub/src/builds.rs:575
 msgid "Download stopped. It continues where it left off next time"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:598 crates/blendhub/src/welcome.rs:245
+#: crates/blendhub/src/builds.rs:603 crates/blendhub/src/welcome.rs:245
 msgid "Choose a Blender Folder"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:598 crates/blendhub/src/welcome.rs:245
+#: crates/blendhub/src/builds.rs:603 crates/blendhub/src/welcome.rs:245
 msgid "Add"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:603
+#: crates/blendhub/src/builds.rs:608
 msgid "Choose a folder on this computer"
 msgstr ""
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:611 crates/blendhub/src/welcome.rs:264
+#: crates/blendhub/src/builds.rs:616 crates/blendhub/src/welcome.rs:264
 msgid "{0} is in the list"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:613 crates/blendhub/src/changes.rs:305 crates/blendhub/src/changes.rs:336 crates/blendhub/src/connect.rs:193 crates/blendhub/src/dialogs.rs:179 crates/blendhub/src/instances.rs:368 crates/blendhub/src/resource.rs:552 crates/blendhub/src/secrets.rs:104
+#: crates/blendhub/src/builds.rs:618 crates/blendhub/src/changes.rs:305 crates/blendhub/src/changes.rs:336 crates/blendhub/src/connect.rs:193 crates/blendhub/src/dialogs.rs:179 crates/blendhub/src/instances.rs:368 crates/blendhub/src/resource.rs:552 crates/blendhub/src/secrets.rs:104
 msgid "Something went wrong"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:628 crates/blendhub/src/details.rs:268 crates/blendhub/src/instances.rs:376 crates/blendhub-core/src/error.rs:62
+#: crates/blendhub/src/builds.rs:633 crates/blendhub/src/details.rs:268 crates/blendhub/src/instances.rs:376 crates/blendhub-core/src/error.rs:62
 msgid "Close this Blender first"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:639
+#: crates/blendhub/src/builds.rs:644
 msgid "Blender settings and files are not affected."
 msgstr ""
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:641
+#: crates/blendhub/src/builds.rs:646
 msgid "Used by {0}. Settings stay, but another build has to be chosen before launching."
 msgstr ""
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:647
+#: crates/blendhub/src/builds.rs:652
 msgid "Move {0} to Trash?"
 msgstr ""
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/builds.rs:652 crates/blendhub/src/connect.rs:251 crates/blendhub/src/details.rs:280 crates/blendhub/src/instances.rs:390 crates/blendhub/src/resource.rs:348
+#: crates/blendhub/src/builds.rs:657 crates/blendhub/src/connect.rs:251 crates/blendhub/src/details.rs:280 crates/blendhub/src/instances.rs:390 crates/blendhub/src/resource.rs:348
 msgid "_Cancel"
 msgstr ""
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/builds.rs:652 crates/blendhub/src/instances.rs:390 crates/blendhub/src/resource.rs:348
+#: crates/blendhub/src/builds.rs:657 crates/blendhub/src/instances.rs:390 crates/blendhub/src/resource.rs:348
 msgid "_Move to Trash"
 msgstr ""
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:660 crates/blendhub/src/instances.rs:399 crates/blendhub/src/resource.rs:355
+#: crates/blendhub/src/builds.rs:665 crates/blendhub/src/instances.rs:399 crates/blendhub/src/resource.rs:355
 msgid "{0} moved to trash"
 msgstr ""
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:662 crates/blendhub/src/instances.rs:401 crates/blendhub/src/resource.rs:356
+#: crates/blendhub/src/builds.rs:667 crates/blendhub/src/instances.rs:401 crates/blendhub/src/resource.rs:356
 msgid "Could not move to trash: {0}"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:702
+#: crates/blendhub/src/builds.rs:707
 msgid "Waiting for another download"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:707
+#: crates/blendhub/src/builds.rs:712
 msgid "Cancel Download"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:720
+#: crates/blendhub/src/builds.rs:725
 msgid "Connecting…"
 msgstr ""
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:722
+#: crates/blendhub/src/builds.rs:727
 msgid "Downloading, {0} of {1}"
 msgstr ""
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:725
+#: crates/blendhub/src/builds.rs:730
 msgid "Downloading, {0}"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:726
+#: crates/blendhub/src/builds.rs:731
 msgid "Checking for damage…"
 msgstr ""
 
-#: crates/blendhub/src/builds.rs:727
+#: crates/blendhub/src/builds.rs:732
 msgid "Unpacking…"
 msgstr ""
 
@@ -1724,19 +1728,19 @@ msgstr ""
 msgid "Download, launch and manage Blender.\n\nNot affiliated with the Blender Foundation."
 msgstr ""
 
-#: crates/blendhub-core/src/build.rs:57
+#: crates/blendhub-core/src/build.rs:95
 msgid "Stable"
 msgstr ""
 
-#: crates/blendhub-core/src/build.rs:58
+#: crates/blendhub-core/src/build.rs:96
 msgid "LTS"
 msgstr ""
 
-#: crates/blendhub-core/src/build.rs:59
+#: crates/blendhub-core/src/build.rs:97
 msgid "Daily"
 msgstr ""
 
-#: crates/blendhub-core/src/build.rs:60
+#: crates/blendhub-core/src/build.rs:98
 msgid "Experimental"
 msgstr ""
 

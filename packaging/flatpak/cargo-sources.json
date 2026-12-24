@@ -262,6 +262,19 @@
  {
   "type": "archive",
   "archive-type": "tar-gzip",
+  "url": "https://static.crates.io/crates/bzip2/bzip2-0.6.1.crate",
+  "sha256": "f3a53fac24f34a81bc9954b5d6cfce0c21e18ec6959f44f56e8e90e4bb7c346c",
+  "dest": "cargo/vendor/bzip2-0.6.1"
+ },
+ {
+  "type": "inline",
+  "contents": "{\"package\": \"f3a53fac24f34a81bc9954b5d6cfce0c21e18ec6959f44f56e8e90e4bb7c346c\", \"files\": {}}",
+  "dest": "cargo/vendor/bzip2-0.6.1",
+  "dest-filename": ".cargo-checksum.json"
+ },
+ {
+  "type": "archive",
+  "archive-type": "tar-gzip",
   "url": "https://static.crates.io/crates/cairo-rs/cairo-rs-0.22.11.crate",
   "sha256": "62bf7f026ae17fe688938438ec1da2b69f69832f1428a17258f6ee9a7f6e1815",
   "dest": "cargo/vendor/cairo-rs-0.22.11"
@@ -1289,6 +1302,19 @@
  {
   "type": "archive",
   "archive-type": "tar-gzip",
+  "url": "https://static.crates.io/crates/libbz2-rs-sys/libbz2-rs-sys-0.2.8.crate",
+  "sha256": "1d7ec35daa100c021d93d843dffb47767f7a042751403fccb254424fb4ba9252",
+  "dest": "cargo/vendor/libbz2-rs-sys-0.2.8"
+ },
+ {
+  "type": "inline",
+  "contents": "{\"package\": \"1d7ec35daa100c021d93d843dffb47767f7a042751403fccb254424fb4ba9252\", \"files\": {}}",
+  "dest": "cargo/vendor/libbz2-rs-sys-0.2.8",
+  "dest-filename": ".cargo-checksum.json"
+ },
+ {
+  "type": "archive",
+  "archive-type": "tar-gzip",
   "url": "https://static.crates.io/crates/libc/libc-0.2.191.crate",
   "sha256": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
   "dest": "cargo/vendor/libc-0.2.191"
@@ -1401,6 +1427,19 @@
   "type": "inline",
   "contents": "{\"package\": \"d89e7ee0cfbedfc4da3340218492196241d89eefb6dab27de5df917a6d2e78cf\", \"files\": {}}",
   "dest": "cargo/vendor/md-5-0.10.6",
+  "dest-filename": ".cargo-checksum.json"
+ },
+ {
+  "type": "archive",
+  "archive-type": "tar-gzip",
+  "url": "https://static.crates.io/crates/md-5/md-5-0.11.0.crate",
+  "sha256": "69b6441f590336821bb897fb28fc622898ccceb1d6cea3fde5ea86b090c4de98",
+  "dest": "cargo/vendor/md-5-0.11.0"
+ },
+ {
+  "type": "inline",
+  "contents": "{\"package\": \"69b6441f590336821bb897fb28fc622898ccceb1d6cea3fde5ea86b090c4de98\", \"files\": {}}",
+  "dest": "cargo/vendor/md-5-0.11.0",
   "dest-filename": ".cargo-checksum.json"
  },
  {

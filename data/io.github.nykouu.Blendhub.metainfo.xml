@@ -59,6 +59,11 @@
     <color type="primary" scheme_preference="dark">#1c4d8a</color>
   </branding>
   <releases>
+    <release version="0.1.3" date="2026-12-23">
+      <description>
+        <p>Stable releases go back to Blender 2.40, with older builds marked as possibly not starting on current systems</p>
+      </description>
+    </release>
     <release version="0.1.2" date="2026-12-23">
       <description>
         <p>Launching from the Flatpak opens Blender on the desktop's display, and Stable and LTS builds come from Blender's mirrors when blender.org sends a browser check</p>

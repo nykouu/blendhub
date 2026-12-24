@@ -3,7 +3,7 @@
 # vendored crates; packaging/rpm/make-sources.sh makes both.
 
 Name:           blendhub
-Version:        0.1.2
+Version:        0.1.3
 Release:        1%{?dist}
 Summary:        Download, launch and manage Blender
 # Blendhub is GPL-3.0-or-later; the vendored Rust crates are
@@ -64,6 +64,9 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/io.github.nykouu.Blen
 %{_datadir}/icons/hicolor/*/apps/io.github.nykouu.Blendhub*
 
 %changelog
+* Wed Dec 23 2026 nykouu <nykouu@users.noreply.github.com> - 0.1.3-1
+- Stable releases go back to Blender 2.40, with older builds marked as possibly not starting on current systems
+
 * Wed Dec 23 2026 nykouu <nykouu@users.noreply.github.com> - 0.1.2-1
 - Launching from the Flatpak opens Blender on the desktop's display, and Stable and LTS builds come from Blender's mirrors when blender.org sends a browser check
 

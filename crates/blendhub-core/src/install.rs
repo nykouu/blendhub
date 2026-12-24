@@ -6,6 +6,7 @@ use crate::{
     fetch,
     library::{self, OLD, UNPACKING},
 };
+use md5::Md5;
 use sha2::{Digest, Sha256};
 use std::{
     cell::Cell,
@@ -95,16 +96,19 @@ pub fn install(
 
     if let Some(sum) = &sum {
         let mut file = Watched::open(&archive, cancel, |s| progress(Progress::Verifying(s)))?;
-        let mut hash = Sha256::new();
+        // Lists before Blender 2.79 give MD5 values, which are half as long.
+        let (mut sha, mut md5) = (Sha256::new(), Md5::new());
+        let md5_list = sum.len() == 32;
         let mut buffer = vec![0; 1024 * 1024];
         loop {
             let n = file.read(&mut buffer).map_err(|e| file.explain(e))?;
             if n == 0 {
                 break;
             }
-            hash.update(&buffer[..n]);
+            if md5_list { md5.update(&buffer[..n]) } else { sha.update(&buffer[..n]) }
         }
-        let got: String = hash.finalize().iter().map(|b| format!("{b:02x}")).collect();
+        let digest = if md5_list { md5.finalize().to_vec() } else { sha.finalize().to_vec() };
+        let got: String = digest.iter().map(|b| format!("{b:02x}")).collect();
         if got != *sum {
             fs::remove_file(&archive)?;
             return Err(Error::Checksum);
@@ -147,7 +151,8 @@ pub fn install(
     result
 }
 
-/// Finds a file's value in text like `<64 hex digits>  blender-5.3.1-linux-x64.tar.xz`.
+/// Finds a file's value in text like `<64 hex digits>  blender-5.3.1-linux-x64.tar.xz`, or in the
+/// older `MD5 (blender-2.49b-linux-glibc236-py26-x86_64.tar.bz2) = <32 hex digits>`.
 /// The checksum from a list on blender.org or a mirror that did not give the file. `None` when the
 /// list does not exist there (older releases have none).
 fn listed_sum(sources: &Sources, listed: &str, file: &str, name: &str) -> Result<Option<String>> {
@@ -172,19 +177,33 @@ fn listed_sum(sources: &Sources, listed: &str, file: &str, name: &str) -> Result
 }
 
 fn find_sum(list: &str, name: &str) -> Option<String> {
+    let value = |s: &str| {
+        (matches!(s.len(), 32 | 64) && s.bytes().all(|b| b.is_ascii_hexdigit())).then(|| s.to_ascii_lowercase())
+    };
     list.lines().find_map(|line| {
+        if let Some((left, sum)) = line.split_once(") = ") {
+            let file = left.split_once(" (")?.1;
+            return if file == name { value(sum.trim()) } else { None };
+        }
         let mut words = line.split_whitespace();
         let (sum, file) = (words.next()?, words.next()?);
-        (file.trim_start_matches('*') == name && sum.len() == 64).then(|| sum.to_ascii_lowercase())
+        if file.trim_start_matches('*') == name { value(sum) } else { None }
     })
 }
 
 /// Unpacks into `workspace` and returns the folder that holds the `blender` program.
 fn unpack(archive: &Path, workspace: &Path, cancel: &Cancel, progress: &dyn Fn(Progress)) -> Result<PathBuf> {
     let file = Watched::open(archive, cancel, |s| progress(Progress::Unpacking(s)))?;
-    let gz = archive.to_string_lossy().trim_end_matches(".part").ends_with(".gz");
-    let reader: Box<dyn Read + '_> =
-        if gz { Box::new(flate2::read::GzDecoder::new(file)) } else { Box::new(liblzma::read::XzDecoder::new(file)) };
+    let name = archive.to_string_lossy();
+    let name = name.trim_end_matches(".part");
+    let reader: Box<dyn Read + '_> = if name.ends_with(".gz") {
+        Box::new(flate2::read::GzDecoder::new(file))
+    } else if name.ends_with(".bz2") {
+        // Releases before 2.82 came packed this way.
+        Box::new(bzip2::read::MultiBzDecoder::new(file))
+    } else {
+        Box::new(liblzma::read::XzDecoder::new(file))
+    };
     let mut tar = tar::Archive::new(reader);
     tar.set_preserve_permissions(true);
     let cancelled = |e: io::Error| if cancel.is_cancelled() { Error::Cancelled } else { Error::Io(e) };

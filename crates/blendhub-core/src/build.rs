@@ -8,6 +8,13 @@ pub struct Version {
     pub patch: u32,
 }
 
+/// Before 2.83, an update to a release got a letter instead of a third number: 2.79b. Such
+/// versions are kept with the letter as that number (2.79b is 2.79.2) and written with the letter.
+/// Only Blender 2 did this; forks such as UPBGE 0.44 count with numbers.
+const LETTERS_UNTIL: (u32, u32) = (2, 83);
+/// Releases before this were made for systems from before 2019, and often do not start on newer ones.
+const VINTAGE_UNTIL: (u32, u32) = (2, 80);
+
 /// Long-term support series, from blender.org/download/lts. Add new ones here when they are released.
 const LTS: [(u32, u32); 7] = [(2, 83), (2, 93), (3, 3), (3, 6), (4, 2), (4, 5), (5, 2)];
 
@@ -20,15 +27,37 @@ impl Version {
         LTS.contains(&(self.major, self.minor))
     }
 
+    /// Whether this release is old enough that it may not start on a current system.
+    pub fn is_vintage(self) -> bool {
+        (self.major, self.minor) < VINTAGE_UNTIL
+    }
+
+    fn has_letters(self) -> bool {
+        self.major == LETTERS_UNTIL.0 && self.minor < LETTERS_UNTIL.1
+    }
+
     /// The part people say: "5.3".
     pub fn series(self) -> String {
-        format!("{}.{}", self.major, self.minor)
+        if self.has_letters() {
+            format!("{}.{:02}", self.major, self.minor)
+        } else {
+            format!("{}.{}", self.major, self.minor)
+        }
     }
 }
 
 impl fmt::Display for Version {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "{}.{}.{}", self.major, self.minor, self.patch)
+        if !self.has_letters() {
+            return write!(f, "{}.{}.{}", self.major, self.minor, self.patch);
+        }
+        // Blender wrote these with two digits: 2.79, 2.80.
+        write!(f, "{}.{:02}", self.major, self.minor)?;
+        match self.patch {
+            0 => Ok(()),
+            n @ 1..=26 => write!(f, "{}", char::from(b'a' + n as u8 - 1)),
+            n => write!(f, ".{n}"),
+        }
     }
 }
 
@@ -36,6 +65,15 @@ impl FromStr for Version {
     type Err = ();
 
     fn from_str(s: &str) -> Result<Self, ()> {
+        let s = s.trim();
+        // "2.79b"
+        if let Some(letter) = s.chars().last().filter(char::is_ascii_lowercase) {
+            let version: Self = s[..s.len() - 1].parse()?;
+            if s[..s.len() - 1].matches('.').count() != 1 || !version.has_letters() {
+                return Err(());
+            }
+            return Ok(Self { patch: letter as u32 - 'a' as u32 + 1, ..version });
+        }
         let mut parts = s.trim().split('.').map(|p| p.parse::<u32>().map_err(|_| ()));
         let version = Self::new(parts.next().ok_or(())??, parts.next().ok_or(())??, parts.next().unwrap_or(Ok(0))?);
         if parts.next().is_some() { Err(()) } else { Ok(version) }
@@ -231,6 +269,20 @@ mod tests {
         assert!("5.3.1.2".parse::<Version>().is_err());
         assert!("five".parse::<Version>().is_err());
         assert!(Version::new(4, 5, 18) > Version::new(4, 5, 9));
+    }
+
+    #[test]
+    fn old_versions_have_letters() {
+        assert_eq!("2.79b".parse(), Ok(Version::new(2, 79, 2)));
+        assert_eq!(Version::new(2, 79, 2).to_string(), "2.79b");
+        assert_eq!(Version::new(2, 80, 0).to_string(), "2.80");
+        assert_eq!(Version::new(0, 44, 1).to_string(), "0.44.1");
+        assert_eq!(Version::new(2, 83, 0).to_string(), "2.83.0");
+        assert_eq!("2.83.20".parse::<Version>().map(|v| v.to_string()), Ok("2.83.20".into()));
+        assert!("4.2a".parse::<Version>().is_err());
+        assert!("2.79.1b".parse::<Version>().is_err());
+        assert!(Version::new(2, 79, 2) > Version::new(2, 79, 0) && Version::new(2, 79, 0) < Version::new(2, 80, 0));
+        assert!(Version::new(2, 79, 2).is_vintage() && !Version::new(2, 80, 0).is_vintage());
     }
 
     #[test]
