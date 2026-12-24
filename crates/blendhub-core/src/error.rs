@@ -31,6 +31,8 @@ pub enum Error {
     Change(String),
     /// Blender is running from the build that should be replaced.
     InUse,
+    /// A picture chosen as a banner is over [`crate::BANNER_LIMIT`].
+    TooLarge,
     Io(io::Error),
 }
 
@@ -60,6 +62,7 @@ impl fmt::Display for Error {
             Self::Linked => f.write_str(crate::tr("It is linked to a folder elsewhere, so it was left alone")),
             Self::Change(why) => write!(f, "{why}"),
             Self::InUse => f.write_str(crate::tr("Close this Blender first")),
+            Self::TooLarge => f.write_str(crate::tr("The picture is too large. Choose one under 25 MB")),
             Self::Io(e) => write!(f, "{e}"),
         }
     }

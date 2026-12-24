@@ -181,6 +181,9 @@ impl InstancesPage {
             .tooltip_text(tr("Details"))
             .css_classes(["flat", "instance-top", color_class(i.color)])
             .build();
+        if let Some(class) = crate::style::banner_class(i) {
+            top.add_css_class(&class);
+        }
         let what = build.map_or_else(|| tr("Build missing").to_owned(), |b| b.title());
         top.update_property(&[gtk::accessible::Property::Label(&trf("{0}, {1}, details", &[&i.name, &what]))]);
 

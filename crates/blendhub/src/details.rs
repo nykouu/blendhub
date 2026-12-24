@@ -5,12 +5,13 @@ use crate::{
     instances::{instance_actions, instance_menu},
     resource,
     state::State,
+    style::banner_class,
     widgets::{color_buttons, color_class, kind_icon, open_folder, replace_content},
 };
 use adw::prelude::*;
 use blendhub_core::{Entry, Fork, InstalledBuild, Instance, Settings};
 use blendhub_core::{tr, trf};
-use gtk::glib;
+use gtk::{gio, glib};
 use std::{cell::RefCell, rc::Rc};
 
 /// What the page shows. The resources come with whether they are being changed.
@@ -72,6 +73,67 @@ pub fn open(state: &Rc<State>, navigation: &adw::NavigationView, id: &str) {
     navigation.push(&page);
 }
 
+/// The row for choosing a picture to show behind the instance's version.
+fn banner_row(state: &Rc<State>, i: &Instance) -> adw::ActionRow {
+    let has = i.banner_file().is_some();
+    let row = adw::ActionRow::builder()
+        .title(tr("Banner"))
+        .subtitle(if has { tr("Your picture") } else { tr("The color alone") })
+        .build();
+    let choose = gtk::Button::builder()
+        .label(if has { tr("Change…") } else { tr("Choose…") })
+        .valign(gtk::Align::Center)
+        .build();
+    choose.update_property(&[gtk::accessible::Property::Label(tr("Choose a Banner Picture"))]);
+    let (s, id) = (state.clone(), i.id.clone());
+    choose.connect_clicked(move |button| {
+        let filter = gtk::FileFilter::new();
+        filter.set_name(Some(tr("Pictures")));
+        filter.add_mime_type("image/*");
+        let dialog = gtk::FileDialog::builder().title(tr("Choose a Banner Picture")).default_filter(&filter).build();
+        let window = button.root().and_downcast::<gtk::Window>();
+        let (s, id) = (s.clone(), id.clone());
+        glib::spawn_future_local(async move {
+            let Ok(file) = dialog.open_future(window.as_ref()).await else { return };
+            let Some(path) = file.path() else { return s.say(tr("Choose a picture on this computer")) };
+            let library = s.library.clone();
+            let done = gio::spawn_blocking(move || {
+                // Only pictures GTK can show are taken.
+                gtk::gdk::Texture::from_filename(&path)
+                    .map_err(|_| tr("That file is not a picture Blendhub can show").to_owned())?;
+                library.set_banner(&id, Some(&path)).map_err(|e| e.to_string())
+            })
+            .await;
+            set_banner_done(&s, done);
+        });
+    });
+    row.add_suffix(&choose);
+    if has {
+        let remove = gtk::Button::builder()
+            .icon_name("user-trash-symbolic")
+            .tooltip_text(tr("Remove Banner"))
+            .valign(gtk::Align::Center)
+            .css_classes(["flat"])
+            .build();
+        let (s, id) = (state.clone(), i.id.clone());
+        remove.connect_clicked(move |_| {
+            let library = s.library.clone();
+            set_banner_done(&s, Ok(library.set_banner(&id, None).map_err(|e| e.to_string())));
+        });
+        row.add_suffix(&remove);
+    }
+    row
+}
+
+fn set_banner_done(state: &Rc<State>, done: Result<Result<Instance, String>, Box<dyn std::any::Any + Send>>) {
+    match done {
+        Ok(Ok(_)) => {}
+        Ok(Err(e)) => state.say(&trf("Could not save: {0}", &[&e])),
+        Err(_) => state.say(tr("Something went wrong")),
+    }
+    state.changed();
+}
+
 fn save(state: &Rc<State>, id: &str, change: impl FnOnce(&mut Instance)) {
     // Read again, so that a change made meanwhile is not lost.
     let Some(mut i) = state.library.instance(id) else { return };
@@ -98,6 +160,9 @@ fn content(
         .spacing(18)
         .css_classes(["instance-banner", color_class(i.color)])
         .build();
+    if let Some(class) = banner_class(i) {
+        banner.add_css_class(&class);
+    }
     banner.append(
         &gtk::Label::builder().label(build.map_or(tr("Build missing").into(), |b| b.badge())).xalign(0.0).build(),
     );
@@ -148,6 +213,7 @@ fn content(
     let (s, id) = (state.clone(), i.id.clone());
     color.add_suffix(&color_buttons(i.color, move |c| save(&s, &id, |i| i.color = c)));
     looks.add(&color);
+    looks.add(&banner_row(state, i));
 
     let blender = adw::PreferencesGroup::builder().title(tr("Blender")).build();
     blender.add(&build_row(state, i, builds));

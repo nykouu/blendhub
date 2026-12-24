@@ -88,7 +88,7 @@ msgstr "_Iniciar sin instancia"
 msgid "_Open Folder"
 msgstr "_Abrir carpeta"
 
-#: crates/blendhub/src/builds.rs:402 crates/blendhub/src/instances.rs:314
+#: crates/blendhub/src/builds.rs:402 crates/blendhub/src/instances.rs:317
 #: crates/blendhub/src/resource.rs:20
 msgid "Move to _Trash…"
 msgstr "Mover a la _papelera…"
@@ -98,8 +98,8 @@ msgstr "Mover a la _papelera…"
 msgid "_Remove from List"
 msgstr "_Quitar de la lista"
 
-#: crates/blendhub/src/builds.rs:409 crates/blendhub/src/details.rs:25
-#: crates/blendhub/src/instances.rs:214 crates/blendhub/src/resource.rs:24
+#: crates/blendhub/src/builds.rs:409 crates/blendhub/src/details.rs:26
+#: crates/blendhub/src/instances.rs:217 crates/blendhub/src/resource.rs:24
 msgid "More Actions"
 msgstr "Más acciones"
 
@@ -185,13 +185,14 @@ msgstr "{0} está en la lista"
 
 #: crates/blendhub/src/builds.rs:618 crates/blendhub/src/changes.rs:305
 #: crates/blendhub/src/changes.rs:336 crates/blendhub/src/connect.rs:193
-#: crates/blendhub/src/dialogs.rs:179 crates/blendhub/src/instances.rs:368
-#: crates/blendhub/src/resource.rs:552 crates/blendhub/src/secrets.rs:104
+#: crates/blendhub/src/details.rs:132 crates/blendhub/src/dialogs.rs:179
+#: crates/blendhub/src/instances.rs:371 crates/blendhub/src/resource.rs:552
+#: crates/blendhub/src/secrets.rs:104
 msgid "Something went wrong"
 msgstr "Algo salió mal"
 
-#: crates/blendhub/src/builds.rs:633 crates/blendhub/src/details.rs:268
-#: crates/blendhub/src/instances.rs:376 crates/blendhub-core/src/error.rs:62
+#: crates/blendhub/src/builds.rs:633 crates/blendhub/src/details.rs:334
+#: crates/blendhub/src/instances.rs:379 crates/blendhub-core/src/error.rs:64
 msgid "Close this Blender first"
 msgstr "Cierra primero este Blender"
 
@@ -215,25 +216,25 @@ msgstr "¿Mover {0} a la papelera?"
 
 #. The letter after _ is the keyboard shortcut.
 #: crates/blendhub/src/builds.rs:657 crates/blendhub/src/connect.rs:251
-#: crates/blendhub/src/details.rs:280 crates/blendhub/src/instances.rs:390
+#: crates/blendhub/src/details.rs:346 crates/blendhub/src/instances.rs:393
 #: crates/blendhub/src/resource.rs:348
 msgid "_Cancel"
 msgstr "_Cancelar"
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/builds.rs:657 crates/blendhub/src/instances.rs:390
+#: crates/blendhub/src/builds.rs:657 crates/blendhub/src/instances.rs:393
 #: crates/blendhub/src/resource.rs:348
 msgid "_Move to Trash"
 msgstr "_Mover a la papelera"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:665 crates/blendhub/src/instances.rs:399
+#: crates/blendhub/src/builds.rs:665 crates/blendhub/src/instances.rs:402
 #: crates/blendhub/src/resource.rs:355
 msgid "{0} moved to trash"
 msgstr "{0} se movió a la papelera"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/builds.rs:667 crates/blendhub/src/instances.rs:401
+#: crates/blendhub/src/builds.rs:667 crates/blendhub/src/instances.rs:404
 #: crates/blendhub/src/resource.rs:356
 msgid "Could not move to trash: {0}"
 msgstr "No se pudo mover a la papelera: {0}"
@@ -420,7 +421,7 @@ msgstr ""
 msgid "Superhive’s Instructions"
 msgstr "Instrucciones de Superhive"
 
-#: crates/blendhub/src/connect.rs:58 crates/blendhub/src/details.rs:136
+#: crates/blendhub/src/connect.rs:58 crates/blendhub/src/details.rs:201
 #: crates/blendhub/src/dialogs.rs:83 crates/blendhub/src/dialogs.rs:311
 msgid "Name"
 msgstr "Nombre"
@@ -464,7 +465,7 @@ msgstr "Guardar"
 msgid "Connect"
 msgstr "Conectar"
 
-#: crates/blendhub/src/connect.rs:168 crates/blendhub/src/details.rs:141
+#: crates/blendhub/src/connect.rs:168 crates/blendhub/src/details.rs:206
 msgid "A name is needed"
 msgstr "Hace falta un nombre"
 
@@ -531,84 +532,125 @@ msgstr "_Desconectar"
 msgid "{0} disconnected"
 msgstr "{0} desconectado"
 
-#: crates/blendhub/src/details.rs:52
+#: crates/blendhub/src/details.rs:53
 msgid "Running now"
 msgstr "En marcha"
 
-#: crates/blendhub/src/details.rs:52
+#: crates/blendhub/src/details.rs:53
 msgid "Not running"
 msgstr "Detenida"
 
+#: crates/blendhub/src/details.rs:80
+msgid "Banner"
+msgstr "Cartel"
+
+#: crates/blendhub/src/details.rs:81
+msgid "Your picture"
+msgstr "Tu imagen"
+
+#: crates/blendhub/src/details.rs:81
+msgid "The color alone"
+msgstr "Solo el color"
+
+#: crates/blendhub/src/details.rs:84
+msgid "Change…"
+msgstr "Cambiar…"
+
+#: crates/blendhub/src/details.rs:84
+msgid "Choose…"
+msgstr "Elegir…"
+
+#: crates/blendhub/src/details.rs:87 crates/blendhub/src/details.rs:93
+msgid "Choose a Banner Picture"
+msgstr "Elige una imagen para el cartel"
+
+#: crates/blendhub/src/details.rs:91
+msgid "Pictures"
+msgstr "Imágenes"
+
+#: crates/blendhub/src/details.rs:98
+msgid "Choose a picture on this computer"
+msgstr "Elige una imagen de este equipo"
+
+#: crates/blendhub/src/details.rs:103
+msgid "That file is not a picture Blendhub can show"
+msgstr "Ese archivo no es una imagen que Blendhub pueda mostrar"
+
+#: crates/blendhub/src/details.rs:114
+msgid "Remove Banner"
+msgstr "Quitar cartel"
+
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/details.rs:82 crates/blendhub/src/dialogs.rs:368
+#: crates/blendhub/src/details.rs:131 crates/blendhub/src/details.rs:144
+#: crates/blendhub/src/dialogs.rs:368
 msgid "Could not save: {0}"
 msgstr "No se pudo guardar: {0}"
 
-#: crates/blendhub/src/details.rs:102 crates/blendhub/src/instances.rs:184
+#: crates/blendhub/src/details.rs:167 crates/blendhub/src/instances.rs:187
 msgid "Build missing"
 msgstr "Falta la compilación"
 
-#: crates/blendhub/src/details.rs:124 crates/blendhub/src/instances.rs:204
+#: crates/blendhub/src/details.rs:189 crates/blendhub/src/instances.rs:207
 msgid "Launch"
 msgstr "Iniciar"
 
-#: crates/blendhub/src/details.rs:147 crates/blendhub/src/dialogs.rs:85
+#: crates/blendhub/src/details.rs:212 crates/blendhub/src/dialogs.rs:85
 msgid "Color"
 msgstr "Color"
 
-#: crates/blendhub/src/details.rs:152
+#: crates/blendhub/src/details.rs:218
 msgid "Blender"
 msgstr "Blender"
 
-#: crates/blendhub/src/details.rs:155 crates/blendhub/src/dialogs.rs:98
+#: crates/blendhub/src/details.rs:221 crates/blendhub/src/dialogs.rs:98
 msgid "Settings"
 msgstr "Configuración"
 
-#: crates/blendhub/src/details.rs:157
+#: crates/blendhub/src/details.rs:223
 msgid "Private to this instance"
 msgstr "Propia de esta instancia"
 
-#: crates/blendhub/src/details.rs:158 crates/blendhub/src/dialogs.rs:107
+#: crates/blendhub/src/details.rs:224 crates/blendhub/src/dialogs.rs:107
 msgid "Shared with Blender outside Blendhub"
 msgstr "Compartida con Blender fuera de Blendhub"
 
-#: crates/blendhub/src/details.rs:164
+#: crates/blendhub/src/details.rs:230
 msgid "Open Settings Folder"
 msgstr "Abrir carpeta de configuración"
 
-#: crates/blendhub/src/details.rs:173 crates/blendhub/src/dialogs.rs:261
+#: crates/blendhub/src/details.rs:239 crates/blendhub/src/dialogs.rs:261
 msgid "Launch Options"
 msgstr "Opciones de inicio"
 
-#: crates/blendhub/src/details.rs:212 crates/blendhub/src/window.rs:34
+#: crates/blendhub/src/details.rs:278 crates/blendhub/src/window.rs:34
 msgid "Resources"
 msgstr "Recursos"
 
-#: crates/blendhub/src/details.rs:214 crates/blendhub/src/resource.rs:585
+#: crates/blendhub/src/details.rs:280 crates/blendhub/src/resource.rs:585
 msgid "Add…"
 msgstr "Añadir…"
 
-#: crates/blendhub/src/details.rs:217
+#: crates/blendhub/src/details.rs:283
 msgid "Add-ons, themes and asset libraries of this instance show up here"
 msgstr ""
 "Aquí aparecen los complementos, temas y bibliotecas de recursos de esta "
 "instancia"
 
-#: crates/blendhub/src/details.rs:219
+#: crates/blendhub/src/details.rs:285
 msgid "Pinned resources keep their version when others update"
 msgstr "Los recursos fijados mantienen su versión cuando otros se actualizan"
 
-#: crates/blendhub/src/details.rs:244 crates/blendhub/src/dialogs.rs:93
+#: crates/blendhub/src/details.rs:310 crates/blendhub/src/dialogs.rs:93
 msgid "Build"
 msgstr "Compilación"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/details.rs:274
+#: crates/blendhub/src/details.rs:340
 msgid "Use {0} for “{1}”?"
 msgstr "¿Usar {0} para «{1}»?"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/details.rs:275
+#: crates/blendhub/src/details.rs:341
 msgid ""
 "Its settings and add-ons move along, but some add-ons may not work in the "
 "other version. A copy keeps the one with {0} as it is."
@@ -618,22 +660,22 @@ msgstr ""
 "tal como está."
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/details.rs:281
+#: crates/blendhub/src/details.rs:347
 msgid "Change _Without Copy"
 msgstr "Cambiar _sin copia"
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/details.rs:282
+#: crates/blendhub/src/details.rs:348
 msgid "Make a Copy and _Change"
 msgstr "Hacer una copia y _cambiar"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/details.rs:296
+#: crates/blendhub/src/details.rs:362
 msgid "No copy could be made: {0}"
 msgstr "No se pudo hacer la copia: {0}"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/details.rs:306
+#: crates/blendhub/src/details.rs:372
 msgid "{0} now uses Blender {1}"
 msgstr "{0} usa ahora Blender {1}"
 
@@ -675,7 +717,7 @@ msgid "Create"
 msgstr "Crear"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/dialogs.rs:170 crates/blendhub/src/instances.rs:366
+#: crates/blendhub/src/dialogs.rs:170 crates/blendhub/src/instances.rs:369
 msgid "{0} created"
 msgstr "{0} creada"
 
@@ -909,81 +951,81 @@ msgid "Details"
 msgstr "Detalles"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/instances.rs:185
+#: crates/blendhub/src/instances.rs:188
 msgid "{0}, {1}, details"
 msgstr "{0}, {1}, detalles"
 
-#: crates/blendhub/src/instances.rs:196
+#: crates/blendhub/src/instances.rs:199
 msgid "Its build is gone"
 msgstr "Su compilación ya no está"
 
-#: crates/blendhub/src/instances.rs:197
+#: crates/blendhub/src/instances.rs:200
 msgid "Not used yet"
 msgstr "Sin usar todavía"
 
-#: crates/blendhub/src/instances.rs:199
+#: crates/blendhub/src/instances.rs:202
 msgid "Used today"
 msgstr "Usada hoy"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/instances.rs:201
+#: crates/blendhub/src/instances.rs:204
 msgid "Used {0}"
 msgstr "Usada el {0}"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/instances.rs:206
+#: crates/blendhub/src/instances.rs:209
 msgid "Launch {0}"
 msgstr "Iniciar {0}"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/instances.rs:217
+#: crates/blendhub/src/instances.rs:220
 msgid "More actions for {0}"
 msgstr "Más acciones para {0}"
 
-#: crates/blendhub/src/instances.rs:284 crates/blendhub/src/open_with.rs:65
+#: crates/blendhub/src/instances.rs:287 crates/blendhub/src/open_with.rs:65
 msgid "Open"
 msgstr "Abrir"
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/instances.rs:307
+#: crates/blendhub/src/instances.rs:310
 msgid "_Details"
 msgstr "_Detalles"
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/instances.rs:308
+#: crates/blendhub/src/instances.rs:311
 msgid "_Launch Options…"
 msgstr "Opciones de _inicio…"
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/instances.rs:310
+#: crates/blendhub/src/instances.rs:313
 msgid "D_uplicate"
 msgstr "D_uplicar"
 
 #. The letter after _ is the keyboard shortcut.
-#: crates/blendhub/src/instances.rs:311
+#: crates/blendhub/src/instances.rs:314
 msgid "Show in _App List"
 msgstr "Mostrar en la lista de _aplicaciones"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/instances.rs:347
+#: crates/blendhub/src/instances.rs:350
 msgid "{0} removed from the app list"
 msgstr "{0} se quitó de la lista de aplicaciones"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/instances.rs:349
+#: crates/blendhub/src/instances.rs:352
 msgid "Could not add it: {0}"
 msgstr "No se pudo añadir: {0}"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/instances.rs:351
+#: crates/blendhub/src/instances.rs:354
 msgid "{0} added to the app list"
 msgstr "{0} se añadió a la lista de aplicaciones"
 
-#: crates/blendhub/src/instances.rs:361
+#: crates/blendhub/src/instances.rs:364
 msgid "Choose another build for it first"
 msgstr "Elige primero otra compilación para ella"
 
-#: crates/blendhub/src/instances.rs:380
+#: crates/blendhub/src/instances.rs:383
 msgid ""
 "Its settings and add-ons go to the trash. The Blender build and .blend files "
 "stay."
@@ -991,14 +1033,14 @@ msgstr ""
 "Su configuración y sus complementos van a la papelera. La compilación de "
 "Blender y los archivos .blend se quedan."
 
-#: crates/blendhub/src/instances.rs:382
+#: crates/blendhub/src/instances.rs:385
 msgid "Blender settings, builds and .blend files stay."
 msgstr ""
 "La configuración de Blender, las compilaciones y los archivos .blend se "
 "quedan."
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub/src/instances.rs:385 crates/blendhub/src/resource.rs:343
+#: crates/blendhub/src/instances.rs:388 crates/blendhub/src/resource.rs:343
 msgid "Move “{0}” to Trash?"
 msgstr "¿Mover «{0}» a la papelera?"
 
@@ -1903,57 +1945,61 @@ msgstr "Blender tardó demasiado"
 msgid "Blender stopped before it was done ({0})"
 msgstr "Blender se detuvo antes de terminar ({0})"
 
-#: crates/blendhub-core/src/error.rs:43
+#: crates/blendhub-core/src/error.rs:45
 msgid "Canceled"
 msgstr "Cancelado"
 
-#: crates/blendhub-core/src/error.rs:44
+#: crates/blendhub-core/src/error.rs:46
 msgid "The server could not be reached"
 msgstr "No se pudo conectar con el servidor"
 
-#: crates/blendhub-core/src/error.rs:45
+#: crates/blendhub-core/src/error.rs:47
 msgid "The token was refused. It may be mistyped or revoked"
 msgstr "Se rechazó el token. Puede que esté mal escrito o revocado"
 
-#: crates/blendhub-core/src/error.rs:46
+#: crates/blendhub-core/src/error.rs:48
 msgid "The file is no longer on the server"
 msgstr "El archivo ya no está en el servidor"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub-core/src/error.rs:47
+#: crates/blendhub-core/src/error.rs:49
 msgid "The server answered with error {0}"
 msgstr "El servidor respondió con el error {0}"
 
-#: crates/blendhub-core/src/error.rs:49
+#: crates/blendhub-core/src/error.rs:51
 msgid "blender.org asked for a browser check. Try again in a few minutes"
 msgstr ""
 "blender.org pidió una comprobación del navegador. Vuelve a intentarlo en "
 "unos minutos"
 
-#: crates/blendhub-core/src/error.rs:51
+#: crates/blendhub-core/src/error.rs:53
 msgid "The server sent an unexpected answer"
 msgstr "El servidor envió una respuesta inesperada"
 
-#: crates/blendhub-core/src/error.rs:52
+#: crates/blendhub-core/src/error.rs:54
 msgid "The download was damaged and has been removed"
 msgstr "La descarga estaba dañada y se ha borrado"
 
 #. {0}, {1} and so on are filled in by Blendhub. Keep them, in any order.
-#: crates/blendhub-core/src/error.rs:55
+#: crates/blendhub-core/src/error.rs:57
 msgid "Not enough free space: {0} GB needed, {1} GB free"
 msgstr "No hay espacio suficiente: hacen falta {0} GB y hay {1} GB libres"
 
-#: crates/blendhub-core/src/error.rs:57
+#: crates/blendhub-core/src/error.rs:59
 msgid "No Blender program was found there"
 msgstr "No se encontró ningún programa Blender ahí"
 
-#: crates/blendhub-core/src/error.rs:58
+#: crates/blendhub-core/src/error.rs:60
 msgid "No existing Blender settings were found"
 msgstr "No se encontró ninguna configuración de Blender"
 
-#: crates/blendhub-core/src/error.rs:60
+#: crates/blendhub-core/src/error.rs:62
 msgid "It is linked to a folder elsewhere, so it was left alone"
 msgstr "Está enlazado a una carpeta de otro sitio, así que no se tocó"
+
+#: crates/blendhub-core/src/error.rs:65
+msgid "The picture is too large. Choose one under 25 MB"
+msgstr "La imagen es demasiado grande. Elige una de menos de 25 MB"
 
 #: crates/blendhub-core/src/github.rs:179
 msgid "This project has no release with an add-on yet"

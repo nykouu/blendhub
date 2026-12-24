@@ -196,3 +196,43 @@ fn settings_of_the_app_are_kept() {
     fs::write(&path, "broken").unwrap();
     assert!(Config::load(&path).ask);
 }
+
+#[test]
+fn banner_is_copied_replaced_duplicated_and_removed() {
+    let s = setup();
+    let b = s.build("5.3.1");
+    let i = s.library.create_instance("Banner", Color::Blue, &b, Start::Fresh).unwrap();
+    assert_eq!(i.banner_file(), None);
+    let picture = s.root.join("My Picture.PNG");
+    fs::write(&picture, b"first").unwrap();
+
+    let i = s.library.set_banner(&i.id, Some(&picture)).unwrap();
+    let first = i.banner_file().unwrap();
+    assert!(first.starts_with(&i.folder) && first.extension().unwrap() == "png");
+    assert_eq!(fs::read(&first).unwrap(), b"first");
+    assert_eq!(s.library.instance(&i.id).unwrap().banner, i.banner, "saved");
+    fs::remove_file(&picture).unwrap();
+    assert!(first.is_file(), "the instance keeps its own copy");
+
+    // A new picture takes the old one's place.
+    std::thread::sleep(Duration::from_millis(5));
+    let other = s.root.join("other");
+    fs::write(&other, b"second").unwrap();
+    let i = s.library.set_banner(&i.id, Some(&other)).unwrap();
+    let second = i.banner_file().unwrap();
+    assert_ne!(first, second);
+    assert!(!first.exists());
+
+    let copy = s.library.duplicate_instance(&i, b.version).unwrap();
+    let copied = copy.banner_file().unwrap();
+    assert!(copied.starts_with(&copy.folder));
+    assert_eq!(fs::read(copied).unwrap(), b"second");
+
+    let i = s.library.set_banner(&i.id, None).unwrap();
+    assert_eq!((i.banner.as_deref(), second.exists()), (None, false));
+    assert!(copy.banner_file().is_some(), "the copy keeps its banner");
+
+    let big = s.root.join("big");
+    fs::File::create(&big).unwrap().set_len(BANNER_LIMIT + 1).unwrap();
+    assert!(matches!(s.library.set_banner(&i.id, Some(&big)), Err(Error::TooLarge)));
+}

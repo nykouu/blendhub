@@ -10,7 +10,7 @@ use serde::{Deserialize, Serialize};
 use std::{
     cmp::Reverse,
     collections::BTreeSet,
-    env, fs,
+    env, fs, io,
     os::unix::ffi::OsStrExt,
     path::{Path, PathBuf},
     process::Command,
@@ -92,6 +92,9 @@ pub struct Instance {
     pub name: String,
     #[serde(default)]
     pub color: Color,
+    /// The name of a picture in the instance's folder, shown behind its version.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub banner: Option<String>,
     /// Id of an installed build.
     pub build: String,
     #[serde(default)]
@@ -124,7 +127,16 @@ pub enum Start {
     UseNormal,
 }
 
+/// Pictures larger than this are refused, as no banner needs them.
+pub const BANNER_LIMIT: u64 = 25 * 1024 * 1024;
+
 impl Instance {
+    /// The picture shown behind the instance's version, if it has one and it is there.
+    pub fn banner_file(&self) -> Option<PathBuf> {
+        let name = self.banner.as_deref()?;
+        Some(self.folder.join(name)).filter(|f| f.is_file())
+    }
+
     /// The folder with this instance's `config` and `scripts`.
     pub fn settings_folder(&self, version: Version) -> PathBuf {
         match self.settings {
@@ -247,6 +259,7 @@ impl Library {
             id,
             name: name.trim().to_owned(),
             color,
+            banner: None,
             build: build.id.clone(),
             settings,
             fork: build.fork,
@@ -259,18 +272,60 @@ impl Library {
     }
 
     /// A separate copy with the same build, options and settings. The copy's settings are always private.
+    /// Puts a copy of a picture in the instance's folder as its banner, or takes the banner away.
+    /// Each picture gets a new name, so that a picture that was shown before is not shown again
+    /// from memory.
+    pub fn set_banner(&self, id: &str, picture: Option<&Path>) -> Result<Instance> {
+        let mut instance = self.instance(id).ok_or(io::Error::from(io::ErrorKind::NotFound))?;
+        let old = instance.banner_file();
+        instance.banner = match picture {
+            None => None,
+            Some(picture) => {
+                if fs::metadata(picture)?.len() > BANNER_LIMIT {
+                    return Err(Error::TooLarge);
+                }
+                let kind = picture
+                    .extension()
+                    .and_then(|e| e.to_str())
+                    .filter(|e| e.len() <= 5 && e.chars().all(|c| c.is_ascii_alphanumeric()));
+                let stamp =
+                    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis());
+                let name = match kind {
+                    Some(kind) => format!("banner-{stamp}.{}", kind.to_ascii_lowercase()),
+                    None => format!("banner-{stamp}"),
+                };
+                let temporary = instance.folder.join(format!(".{name}.tmp"));
+                fs::copy(picture, &temporary)?;
+                fs::rename(&temporary, instance.folder.join(&name))?;
+                Some(name)
+            }
+        };
+        self.save_instance(&instance)?;
+        if let Some(old) = old.filter(|old| Some(old) != instance.banner_file().as_ref()) {
+            let _ = fs::remove_file(old);
+        }
+        Ok(instance)
+    }
+
     pub fn duplicate_instance(&self, original: &Instance, version: Version) -> Result<Instance> {
         if original.is_running() {
             return Err(Error::InUse);
         }
         let source = original.settings_folder(version);
         let name = format!("{} Copy", original.name);
+        let banner = original.banner_file();
         self.new_instance(&name, source.is_dir().then_some(source.as_path()), |id, folder| Instance {
             id,
             name: name.clone(),
             settings: Settings::Private,
             waiting: Vec::new(),
             last_used: None,
+            // The copy gets its own copy of the banner.
+            banner: banner.and_then(|b| {
+                let name = b.file_name()?.to_owned();
+                fs::copy(&b, folder.join(&name)).ok()?;
+                name.into_string().ok()
+            }),
             folder,
             ..original.clone()
         })

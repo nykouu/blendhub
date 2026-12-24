@@ -66,6 +66,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/io.github.nykouu.Blen
 %changelog
 * Wed Dec 23 2026 nykouu <nykouu@users.noreply.github.com> - 0.1.3-1
 - Stable releases go back to Blender 2.40, with older builds marked as possibly not starting on current systems
+- An instance can show a picture of your choice as its banner, chosen on its details page
 
 * Wed Dec 23 2026 nykouu <nykouu@users.noreply.github.com> - 0.1.2-1
 - Launching from the Flatpak opens Blender on the desktop's display, and Stable and LTS builds come from Blender's mirrors when blender.org sends a browser check

@@ -32,7 +32,8 @@ pub use host::{for_host, has_program, in_flatpak};
 pub use i18n::{DOMAIN, tr, trf, trn};
 pub use install::{Progress, install};
 pub use instance::{
-    Color, Fit, Graphics, Instance, Options, Settings, Start, normal_settings_for, rank, running_instances,
+    BANNER_LIMIT, Color, Fit, Graphics, Instance, Options, Settings, Start, normal_settings_for, rank,
+    running_instances,
 };
 pub use library::{InstalledBuild, Library, is_running};
 pub use overview::{Catalogs, Entry, Overview, Place, best, browse, listing};
