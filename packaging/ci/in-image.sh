@@ -34,10 +34,13 @@ for round in 1 2 3; do
 done
 [ -n "$image" ] || { echo "::error::no registry gave $SYSTEM"; exit 1; }
 echo "== $SYSTEM from $image"
+# (GITHUB_TOKEN goes in only when the step sets it: the AppImage tools sign
+# their GitHub API requests with it, which raises GitHub's limit on them)
 # (the checkout belongs to the runner's user, not root: git needs safe.directory,
 # given here as environment variables so it also covers a git installed later)
 exec docker run --rm \
     -v "$PWD:$PWD" -w "$PWD" \
     -e CI -e GITHUB_ACTIONS -e GITHUB_WORKSPACE="$PWD" -e DEBIAN_FRONTEND=noninteractive \
+    -e GITHUB_TOKEN \
     -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0='*' \
     "$image" sh -ec "$CMD"

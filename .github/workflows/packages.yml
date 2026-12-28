@@ -179,6 +179,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build the AppImage on Arch (glibc bundled, see packaging/appimage/build.sh)
+        # The AppImage tools look up their newest packages through GitHub's
+        # API, which allows few unsigned requests from a runner's shared
+        # address: with the job's token they are signed and get more.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           packaging/ci/in-image.sh archlinux '
           pacman -Syu --noconfirm --needed base-devel git cargo gettext wget patchelf strace xorg-server-xvfb \
