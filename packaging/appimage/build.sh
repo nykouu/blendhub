@@ -28,8 +28,10 @@ rm -rf "$WORK"
 mkdir -p "$WORK" "$OUT"
 cd "$WORK"
 TOOLS="https://raw.githubusercontent.com/pkgforge-dev/Anylinux-AppImages/$QS_REV/useful-tools"
-wget -q -O quick-sharun "$TOOLS/quick-sharun.sh"
-wget -q -O get-debloated-pkgs "$TOOLS/get-debloated-pkgs.sh"
+# GitHub's file server sometimes answers with an error for a moment, so try a few times.
+fetch() { wget -q --tries=5 --waitretry=10 --retry-connrefused --retry-on-http-error=429,500,502,503,504 -O "$1" "$2"; }
+fetch quick-sharun "$TOOLS/quick-sharun.sh"
+fetch get-debloated-pkgs "$TOOLS/get-debloated-pkgs.sh"
 chmod +x quick-sharun get-debloated-pkgs
 # Slimmed-down Mesa (no 165 MB LLVM), ICU and GTK from the same project.
 ./get-debloated-pkgs --add-common --prefer-nano
