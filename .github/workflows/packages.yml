@@ -10,9 +10,12 @@
 # it is for and checks that it runs. release.yml calls this for a tag; run it
 # by hand from the Actions tab, or push a change to packaging/ or the build,
 # to try a change without releasing. GTK 4.12 and libadwaita 1.5 are the floor.
-# The systems' images come from their own registries (Debian's and Ubuntu's
-# official ones from Amazon's mirror), not Docker Hub, which refuses GitHub's
-# runners at times.
+# The jobs for each system run in its image through packaging/ci/in-image.sh,
+# which pulls it from whichever of its registries answers: its own (Arch's,
+# Fedora's, openSUSE's), Amazon's and Google's mirrors, then Docker Hub. A job's
+# `container:` pulls from one registry, once, and Docker Hub (2026-12-16) and
+# Amazon's mirror (2026-12-28) have each refused GitHub's runners. The Flatpak
+# job keeps its container: it needs --privileged and volumes.
 name: Packages
 on:
   workflow_call:
@@ -60,30 +63,30 @@ jobs:
 
   arch:
     runs-on: ubuntu-latest
-    container: ghcr.io/archlinux/archlinux:latest
     steps:
-      - run: pacman -Syu --noconfirm --needed git
       - uses: actions/checkout@v7
-      - name: Install build dependencies
-        run: packaging/arch/build.sh deps
       - name: Build the Arch package
-        run: packaging/arch/build.sh out
+        run: |
+          packaging/ci/in-image.sh archlinux '
+          pacman -Syu --noconfirm --needed git
+          packaging/arch/build.sh deps
+          packaging/arch/build.sh out
+          '
       - uses: actions/upload-artifact@v7
         with: { name: arch, path: out/* }
 
   deb:
     runs-on: ubuntu-latest
-    # The oldest system it is for, so that it runs on the newer ones too.
-    container: public.ecr.aws/docker/library/ubuntu:24.04
     steps:
-      - run: apt-get update && apt-get install -y --no-install-recommends git ca-certificates
       - uses: actions/checkout@v7
-      - name: Install build dependencies
-        run: packaging/deb/build.sh deps
-      - name: Build the .deb
+      # On the oldest system it is for, so that it runs on the newer ones too.
+      - name: Build the .deb on Ubuntu 24.04
         run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          packaging/ci/in-image.sh ubuntu:24.04 '
+          apt-get update && apt-get install -y --no-install-recommends git ca-certificates
+          packaging/deb/build.sh deps
           packaging/deb/build.sh out
+          '
       - uses: actions/upload-artifact@v7
         with: { name: deb, path: out/* }
 
@@ -92,28 +95,30 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: fedora, image: 'registry.fedoraproject.org/fedora:43' }
-          - { name: opensuse, image: 'registry.opensuse.org/opensuse/tumbleweed:latest' }
+          - { name: fedora, system: 'fedora:43' }
+          - { name: opensuse, system: 'opensuse-tumbleweed' }
+    name: rpm (${{ matrix.system }})
     runs-on: ubuntu-latest
-    container: ${{ matrix.image }}
     steps:
-      # openSUSE's download server often times out; it recovers in minutes.
-      - run: |
+      - uses: actions/checkout@v7
+      - name: Build the .rpm
+        run: |
+          packaging/ci/in-image.sh ${{ matrix.system }} '
+          # openSUSE download server often times out; it recovers in minutes.
+          ok=
           for try in 1 2 3 4 5 6; do
             if command -v dnf; then
-              dnf install -y git xz curl && exit 0
+              dnf install -y git xz curl && ok=1 && break
             else
-              zypper --non-interactive refresh && zypper --non-interactive install git tar gzip xz curl && exit 0
+              zypper --non-interactive refresh && zypper --non-interactive install git tar gzip xz curl && ok=1 && break
             fi
             echo "try $try failed; waiting"
             sleep 90
           done
-          exit 1
-      - uses: actions/checkout@v7
-      - name: Install build dependencies
-        run: packaging/rpm/build.sh deps
-      - name: Build the .rpm
-        run: packaging/rpm/build.sh out
+          [ -n "$ok" ]
+          packaging/rpm/build.sh deps
+          packaging/rpm/build.sh out
+          '
       - uses: actions/upload-artifact@v7
         with: { name: '${{ matrix.name }}', path: out/* }
 
@@ -171,15 +176,15 @@ jobs:
 
   appimage:
     runs-on: ubuntu-latest
-    container: ghcr.io/archlinux/archlinux:latest
     steps:
-      - name: Install build dependencies
+      - uses: actions/checkout@v7
+      - name: Build the AppImage on Arch (glibc bundled, see packaging/appimage/build.sh)
         run: |
+          packaging/ci/in-image.sh archlinux '
           pacman -Syu --noconfirm --needed base-devel git cargo gettext wget patchelf strace xorg-server-xvfb \
             gtk4 libadwaita librsvg hicolor-icon-theme
-      - uses: actions/checkout@v7
-      - name: Build the AppImage (glibc bundled, see packaging/appimage/build.sh)
-        run: packaging/appimage/build.sh "$PWD/out"
+          packaging/appimage/build.sh "$PWD/out"
+          '
       - uses: actions/upload-artifact@v7
         with: { name: appimage, path: out/*.AppImage }
 
@@ -188,14 +193,15 @@ jobs:
   appimage-old-system:
     needs: appimage
     runs-on: ubuntu-latest
-    container: public.ecr.aws/docker/library/ubuntu:22.04
     steps:
+      - uses: actions/checkout@v7
+        with: { sparse-checkout: packaging/ci }
       - uses: actions/download-artifact@v8
         with: { name: appimage, path: dist }
-      - name: Install a virtual display
-        run: apt-get update && apt-get install -y --no-install-recommends xvfb xauth
       - name: Blendhub starts on Ubuntu 22.04
         run: |
+          packaging/ci/in-image.sh ubuntu:22.04 '
+          apt-get update && apt-get install -y --no-install-recommends xvfb xauth
           chmod +x dist/*.AppImage
           export APPIMAGE_EXTRACT_AND_RUN=1
           dist/*.AppImage --version
@@ -204,6 +210,7 @@ jobs:
           cat log
           # Still running when the timeout stopped it (124) means it started.
           [ "$code" = 124 ]
+          '
 
   install:
     needs: [arch, deb, rpm]
@@ -211,20 +218,19 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { artifact: arch, image: 'ghcr.io/archlinux/archlinux:latest' }
-          - { artifact: deb, image: 'public.ecr.aws/docker/library/ubuntu:24.04' }
-          - { artifact: deb, image: 'public.ecr.aws/docker/library/debian:trixie' }
-          - { artifact: deb, image: 'public.ecr.aws/docker/library/ubuntu:rolling' }
-          - { artifact: fedora, image: 'registry.fedoraproject.org/fedora:43' }
-          - { artifact: fedora, image: 'registry.fedoraproject.org/fedora:latest' }
-          - { artifact: opensuse, image: 'registry.opensuse.org/opensuse/tumbleweed:latest' }
-    name: install (${{ matrix.image }})
+          - { artifact: arch, system: 'archlinux' }
+          - { artifact: deb, system: 'ubuntu:24.04' }
+          - { artifact: deb, system: 'debian:trixie' }
+          - { artifact: deb, system: 'ubuntu:rolling' }
+          - { artifact: fedora, system: 'fedora:43' }
+          - { artifact: fedora, system: 'fedora:latest' }
+          - { artifact: opensuse, system: 'opensuse-tumbleweed' }
+    name: install (${{ matrix.system }})
     runs-on: ubuntu-latest
-    container: ${{ matrix.image }}
     steps:
       - uses: actions/checkout@v7
         with: { sparse-checkout: packaging/ci }
       - uses: actions/download-artifact@v8
         with: { name: '${{ matrix.artifact }}', path: dist }
       - name: Install and run
-        run: sh packaging/ci/install-test.sh dist
+        run: packaging/ci/in-image.sh ${{ matrix.system }} 'sh packaging/ci/install-test.sh dist'
